@@ -83,7 +83,7 @@ async def athkar(ctx, time_of_day=None):
 @tasks.loop(time=time(6, 0))  # 6 AM
 async def morning_athkar():
     print("Executing morning athkar...")
-    for channel_id in [1103385833832206426]:  # Your channel ID
+    for channel_id in [1205656148728881182]:  # Your channel ID
         try:
             channel = bot.get_channel(channel_id)
             if channel:
@@ -96,7 +96,7 @@ async def morning_athkar():
 @tasks.loop(time=time(18, 0))  # 6 PM
 async def evening_athkar():
     print("Executing evening athkar...")
-    for channel_id in [1103385833832206426]:  # Your channel ID
+    for channel_id in [1205656148728881182]:  # Your channel ID
         try:
             channel = bot.get_channel(channel_id)
             if channel:
