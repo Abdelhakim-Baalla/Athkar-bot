@@ -1,5 +1,6 @@
 # Athkar Bot - Islamic Reminders for Discord  
 
+[Site du bot](https://athkar-bot.netlify.app/) · [Exemple de commande Discord](https://github.com/Abdelhakim-Baalla/Athkar-bot/blob/master/images/example-commande.png)
 
 ## 📖 Introduction  
 **Athkar Bot** is a Discord bot designed to help Muslims maintain their daily remembrance of Allah (Dhikr) with automated morning and evening reminders. It brings authentic Islamic supplications directly to your Discord server.
