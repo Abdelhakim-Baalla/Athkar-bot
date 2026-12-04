@@ -1,0 +1,43 @@
+{
+  "name": "athkar-bot",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Athkar Bot v2 — authentic athkar, Quran, hadith and prayer times for Discord, on Cloudflare Workers.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "register": "node --env-file-if-exists=.dev.vars scripts/register-commands.ts",
+    "data": "node scripts/fetch-hisn.ts && node scripts/fetch-quran-meta.ts && node scripts/fetch-languages.ts",
+    "db:init": "wrangler d1 migrations apply athkar-bot --remote",
+    "db:init:local": "wrangler d1 migrations apply athkar-bot --local",
+    "smoke": "node scripts/smoke-live.ts",
+    "site": "node scripts/build-site.ts"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "adhan": "^4.4.6",
+    "discord-api-types": "^0.38.62"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.10.3",
+    "@cloudflare/workers-types": "^5.20261202.1",
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.171.0"
+  },
+  "allowScripts": {
+    "workerd@1.20260815.1": true,
+    "workerd@1.20261201.1": true,
+    "esbuild@0.28.1": true,
+    "esbuild@0.28.2": true
+  }
+}

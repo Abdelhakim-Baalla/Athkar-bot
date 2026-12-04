@@ -1,0 +1,677 @@
+[
+ {
+  "code": "ar",
+  "native": "العربية",
+  "quran": [],
+  "hadith": true,
+  "tafsir": "arabic_moyassar"
+ },
+ {
+  "code": "aa",
+  "native": "Qafar",
+  "quran": [
+   "afar_hamza"
+  ],
+  "hadith": false,
+  "tafsir": null
+ },
+ {
+  "code": "ak",
+  "native": "Akan",
+  "quran": [
+   "asante_harun"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "am",
+  "native": "አማርኛ",
+  "quran": [
+   "amharic_zain",
+   "amharic_sadiq"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "as",
+  "native": "অসমীয়া",
+  "quran": [
+   "assamese_rafeeq"
+  ],
+  "hadith": true,
+  "tafsir": "assamese_mokhtasar"
+ },
+ {
+  "code": "az",
+  "native": "Azərbaycan",
+  "quran": [
+   "azeri_musayev"
+  ],
+  "hadith": true,
+  "tafsir": "azeri_mokhtasar"
+ },
+ {
+  "code": "bg",
+  "native": "Български",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "bm",
+  "native": "Bambara",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "bn",
+  "native": "বাংলা",
+  "quran": [
+   "bengali_rwwad"
+  ],
+  "hadith": true,
+  "tafsir": "bengali_mokhtasar"
+ },
+ {
+  "code": "bs",
+  "native": "Bosanski",
+  "quran": [
+   "bosnian_rwwad",
+   "bosnian_mihanovich"
+  ],
+  "hadith": true,
+  "tafsir": "bosnian_mokhtasar"
+ },
+ {
+  "code": "ceb",
+  "native": "Bisaya",
+  "quran": [
+   "bisayan_rwwad"
+  ],
+  "hadith": false,
+  "tafsir": null
+ },
+ {
+  "code": "cs",
+  "native": "Čeština",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "da",
+  "native": "Dansk",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "de",
+  "native": "Deutsch",
+  "quran": [
+   "german_rwwad",
+   "german_bubenheim"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "el",
+  "native": "Ελληνικά",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "en",
+  "native": "English",
+  "quran": [
+   "english_rwwad",
+   "english_saheeh",
+   "english_hilali_khan"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "es",
+  "native": "Español",
+  "quran": [
+   "spanish_garcia",
+   "spanish_montada_eu",
+   "spanish_montada_latin"
+  ],
+  "hadith": true,
+  "tafsir": "spanish_mokhtasar"
+ },
+ {
+  "code": "fa",
+  "native": "فارسی",
+  "quran": [
+   "persian_ih"
+  ],
+  "hadith": true,
+  "tafsir": "persian_mokhtasar"
+ },
+ {
+  "code": "ff",
+  "native": "Fulfulde",
+  "quran": [
+   "fulani_rwwad"
+  ],
+  "hadith": true,
+  "tafsir": "fulani_mokhtasar"
+ },
+ {
+  "code": "fr",
+  "native": "Français",
+  "quran": [
+   "french_rashid",
+   "french_montada"
+  ],
+  "hadith": true,
+  "tafsir": "french_mokhtasar"
+ },
+ {
+  "code": "gu",
+  "native": "ગુજરાતી",
+  "quran": [
+   "gujarati_omari"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "ha",
+  "native": "Hausa",
+  "quran": [
+   "hausa_gummi"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "hi",
+  "native": "हिन्दी",
+  "quran": [
+   "hindi_omari"
+  ],
+  "hadith": true,
+  "tafsir": "hindi_mokhtasar"
+ },
+ {
+  "code": "hr",
+  "native": "Hrvatski",
+  "quran": [
+   "croatian_rwwad"
+  ],
+  "hadith": false,
+  "tafsir": null
+ },
+ {
+  "code": "hu",
+  "native": "Magyar",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "id",
+  "native": "Indonesia",
+  "quran": [
+   "indonesian_sabiq",
+   "indonesian_affairs",
+   "indonesian_complex"
+  ],
+  "hadith": true,
+  "tafsir": "indonesian_mokhtasar"
+ },
+ {
+  "code": "it",
+  "native": "Italiano",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "ja",
+  "native": "日本語",
+  "quran": [
+   "japanese_saeedsato"
+  ],
+  "hadith": true,
+  "tafsir": "japanese_mokhtasar"
+ },
+ {
+  "code": "ka",
+  "native": "ქართული",
+  "quran": [
+   "georgian_rwwad"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "km",
+  "native": "ភាសាខ្មែរ",
+  "quran": [
+   "khmer_rwwad",
+   "khmer_cambodia"
+  ],
+  "hadith": true,
+  "tafsir": "khmer_mokhtasar"
+ },
+ {
+  "code": "kmr",
+  "native": "Kurmancî",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "kn",
+  "native": "ಕನ್ನಡ",
+  "quran": [
+   "kannada_hamza"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "ku",
+  "native": "Kurdî",
+  "quran": [
+   "kurdish_bamoki"
+  ],
+  "hadith": true,
+  "tafsir": "kurdish_mokhtasar"
+ },
+ {
+  "code": "ky",
+  "native": "Кыргызча",
+  "quran": [
+   "kyrgyz_hakimov"
+  ],
+  "hadith": true,
+  "tafsir": "kyrgyz_mokhtasar"
+ },
+ {
+  "code": "ln",
+  "native": "Lingala",
+  "quran": [
+   "lingala_zakaria"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "lt",
+  "native": "Lietuvių",
+  "quran": [
+   "lithuanian_rwwad"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "mdh",
+  "native": "Magindanawn",
+  "quran": [
+   "maguindanao_rwwad"
+  ],
+  "hadith": false,
+  "tafsir": null
+ },
+ {
+  "code": "mg",
+  "native": "Malagasy",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "mk",
+  "native": "Македонски",
+  "quran": [
+   "macedonian_group"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "ml",
+  "native": "മലയാളം",
+  "quran": [
+   "malayalam_kunhi"
+  ],
+  "hadith": true,
+  "tafsir": "malayalam_mokhtasar"
+ },
+ {
+  "code": "mos",
+  "native": "Moore",
+  "quran": [
+   "moore_rwwad"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "mr",
+  "native": "मराठी",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "ms",
+  "native": "Bahasa Melayu",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "my",
+  "native": "မြန်မာ",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "ne",
+  "native": "नेपाली",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "nl",
+  "native": "Nederlands",
+  "quran": [
+   "dutch_center"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "nqo",
+  "native": "ߒߞߏ",
+  "quran": [
+   "ankobambara_dayyan"
+  ],
+  "hadith": false,
+  "tafsir": null
+ },
+ {
+  "code": "om",
+  "native": "Oromoo",
+  "quran": [
+   "oromo_rwwad",
+   "oromo_ababor"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "pa",
+  "native": "ਪੰਜਾਬੀ",
+  "quran": [
+   "punjabi_arif"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "prs",
+  "native": "دری",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "ps",
+  "native": "پښتو",
+  "quran": [
+   "pashto_rwwad"
+  ],
+  "hadith": true,
+  "tafsir": "pashto_mokhtasar"
+ },
+ {
+  "code": "pt",
+  "native": "Português",
+  "quran": [
+   "portuguese_nasr"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "rn",
+  "native": "Kirundi",
+  "quran": [
+   "ikirundi_gehiti"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "ro",
+  "native": "Română",
+  "quran": [
+   "romanian_project"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "ru",
+  "native": "Русский",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "rw",
+  "native": "Kinyarwanda",
+  "quran": [
+   "kinyarwanda_assoc"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "si",
+  "native": "සිංහල",
+  "quran": [
+   "sinhalese_mahir"
+  ],
+  "hadith": true,
+  "tafsir": "sinhalese_mokhtasar"
+ },
+ {
+  "code": "so",
+  "native": "Soomaali",
+  "quran": [
+   "somali_yacob"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "sq",
+  "native": "Shqip",
+  "quran": [
+   "albanian_rwwad",
+   "albanian_nahi"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "sr",
+  "native": "Српски",
+  "quran": [
+   "serbian_rwwad"
+  ],
+  "hadith": true,
+  "tafsir": "serbian_mokhtasar"
+ },
+ {
+  "code": "sv",
+  "native": "Svenska",
+  "quran": [
+   "swedish_rwwad"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "sw",
+  "native": "Kiswahili",
+  "quran": [
+   "swahili_rwwad",
+   "swahili_barawani"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "ta",
+  "native": "தமிழ்",
+  "quran": [
+   "tamil_omar_brief",
+   "tamil_omar",
+   "tamil_baqavi"
+  ],
+  "hadith": true,
+  "tafsir": "tamil_mokhtasar"
+ },
+ {
+  "code": "te",
+  "native": "తెలుగు",
+  "quran": [
+   "telugu_muhammad"
+  ],
+  "hadith": true,
+  "tafsir": "telugu_mokhtasar"
+ },
+ {
+  "code": "tg",
+  "native": "тоҷикӣ",
+  "quran": [
+   "tajik_arifi"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "th",
+  "native": "ไทย",
+  "quran": [
+   "thai_rwwad"
+  ],
+  "hadith": true,
+  "tafsir": "thai_mokhtasar"
+ },
+ {
+  "code": "tl",
+  "native": "Tagalog",
+  "quran": [
+   "tagalog_rwwad"
+  ],
+  "hadith": true,
+  "tafsir": "tagalog_mokhtasar"
+ },
+ {
+  "code": "tr",
+  "native": "Türkçe",
+  "quran": [
+   "turkish_rwwad",
+   "turkish_shaban",
+   "turkish_shahin"
+  ],
+  "hadith": true,
+  "tafsir": "turkish_mokhtasar"
+ },
+ {
+  "code": "ug",
+  "native": "ئۇيغۇرچە",
+  "quran": [
+   "uyghur_saleh"
+  ],
+  "hadith": true,
+  "tafsir": "uyghur_mokhtasar"
+ },
+ {
+  "code": "uk",
+  "native": "Українська",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "ur",
+  "native": "اردو",
+  "quran": [
+   "urdu_junagarhi"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "uz",
+  "native": "O‘zbek",
+  "quran": [
+   "uzbek_rwwad",
+   "uzbek_mansour"
+  ],
+  "hadith": true,
+  "tafsir": "uzbek_mokhtasar"
+ },
+ {
+  "code": "vi",
+  "native": "Tiếng Việt",
+  "quran": [
+   "vietnamese_rwwad"
+  ],
+  "hadith": true,
+  "tafsir": "vietnamese_mokhtasar"
+ },
+ {
+  "code": "wo",
+  "native": "Wolof",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "yao",
+  "native": "Yao",
+  "quran": [],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "yo",
+  "native": "Yorùbá",
+  "quran": [
+   "yoruba_mikail"
+  ],
+  "hadith": true,
+  "tafsir": null
+ },
+ {
+  "code": "zh",
+  "native": "中文",
+  "quran": [
+   "chinese_suliman",
+   "chinese_makin"
+  ],
+  "hadith": true,
+  "tafsir": "chinese_mokhtasar"
+ }
+]

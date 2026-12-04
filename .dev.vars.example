@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npm run dev` and `npm run register`. Never commit .dev.vars.
+# Both values are on the Discord Developer Portal, in your application's pages.
+DISCORD_PUBLIC_KEY=   # General Information → Public Key
+DISCORD_TOKEN=        # Bot → Reset Token
