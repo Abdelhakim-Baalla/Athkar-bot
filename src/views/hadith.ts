@@ -1,7 +1,7 @@
 import type { APIEmbed } from "discord-api-types/v10";
 import { ButtonStyle } from "../discord/constants.ts";
 import { hadeethEncUrl, type Hadith } from "../content/hadith.ts";
-import type { Translator } from "../i18n.ts";
+import type { Translator } from "../i18n/strings.ts";
 import { button, COLORS, linkButton, row, textFields, truncate, type MessageData } from "../discord/ui.ts";
 
 export const hadithId = (action: "exp" | "ben" | "rnd", idOrCat: string, lang: string) => `hd:${action}:${idOrCat}:${lang}`;

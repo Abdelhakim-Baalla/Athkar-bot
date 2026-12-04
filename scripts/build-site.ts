@@ -7,7 +7,7 @@
  *  - pre-renders the default state of each fragment into public/*.html
  *    between <!--frag:name--> markers, so the page reads without JavaScript;
  *  - downloads the Twemoji images those messages use into public/emoji/;
- *  - bundles site/schedule.ts into public/js/schedule.js.
+ *  - bundles src/site/schedule.ts into public/js/schedule.js.
  *
  *   npm run site
  */
@@ -19,12 +19,12 @@ import { panel } from "../src/commands/setup.ts";
 import { prayerView } from "../src/commands/prayer.ts";
 import { tasbihView } from "../src/commands/tasbih.ts";
 import { khatmaView } from "../src/commands/khatma.ts";
-import type { Sub } from "../src/db.ts";
+import type { Sub } from "../src/storage/db.ts";
 import type { MessageData } from "../src/discord/ui.ts";
-import { ALL_DICTS, translator } from "../src/i18n.ts";
-import { uiLang } from "../src/lang.ts";
-import { planDay } from "../src/plan.ts";
-import { buildReminder, ContentMemo } from "../src/reminders.ts";
+import { ALL_DICTS, translator } from "../src/i18n/strings.ts";
+import { uiLang } from "../src/i18n/languages.ts";
+import { planDay } from "../src/reminders/plan.ts";
+import { buildReminder, ContentMemo } from "../src/reminders/messages.ts";
 import { addDays, hijriDate, localParts } from "../src/content/time.ts";
 import { METHODS, prayerTimes } from "../src/content/prayer.ts";
 import { renderReader } from "../src/views/athkar.ts";
@@ -193,7 +193,7 @@ for (const page of ["public/index.html"]) {
 }
 
 // ---- browser bundle ------------------------------------------------------------
-execFileSync("npx", ["esbuild", "site/schedule.ts", "--bundle", "--format=esm", "--minify", "--target=es2022", "--outfile=public/js/schedule.js"], {
+execFileSync("npx", ["esbuild", "src/site/schedule.ts", "--bundle", "--format=esm", "--minify", "--target=es2022", "--outfile=public/js/schedule.js"], {
   cwd: root,
   stdio: "inherit",
 });

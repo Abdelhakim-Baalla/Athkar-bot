@@ -1,4 +1,4 @@
-import { languageInfo } from "../lang.ts";
+import { languageInfo } from "../i18n/languages.ts";
 import { SourceError } from "./quran.ts";
 import { normalize } from "./text.ts";
 

@@ -2,7 +2,7 @@ import { env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { wirdChapter } from "../src/content/hisn.ts";
 import { localDay } from "../src/content/time.ts";
-import { streaks } from "../src/streaks.ts";
+import { streaks } from "../src/storage/streaks.ts";
 import { parseReaderId, step } from "../src/views/athkar.ts";
 import { command, component, findButton, send } from "./helpers.ts";
 

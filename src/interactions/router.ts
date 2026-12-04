@@ -1,17 +1,17 @@
 import type { APIInteraction, APIInteractionResponse } from "discord-api-types/v10";
-import { InteractionType } from "./discord/constants.ts";
-import { athkarCommand, athkarComponent, duaAutocomplete, duaCommand } from "./commands/athkar.ts";
-import { languageAutocomplete } from "./commands/common.ts";
-import { hadithAutocomplete, hadithCommand, hadithComponent } from "./commands/hadith.ts";
-import { khatmaCommand, khatmaComponent } from "./commands/khatma.ts";
-import { aboutCommand, helpCommand, meCommand, meComponent } from "./commands/me.ts";
-import { cityAutocomplete, prayerCommand } from "./commands/prayer.ts";
-import { verseAutocomplete, verseCommand, verseComponent } from "./commands/quran.ts";
-import { configComponent, remindCommand, settingsCommand, setupCommand } from "./commands/setup.ts";
-import { tasbihCommand, tasbihComponent } from "./commands/tasbih.ts";
+import { InteractionType } from "../discord/constants.ts";
+import { athkarCommand, athkarComponent, duaAutocomplete, duaCommand } from "../commands/athkar.ts";
+import { languageAutocomplete } from "../commands/common.ts";
+import { hadithAutocomplete, hadithCommand, hadithComponent } from "../commands/hadith.ts";
+import { khatmaCommand, khatmaComponent } from "../commands/khatma.ts";
+import { aboutCommand, helpCommand, meCommand, meComponent } from "../commands/me.ts";
+import { cityAutocomplete, prayerCommand } from "../commands/prayer.ts";
+import { verseAutocomplete, verseCommand, verseComponent } from "../commands/quran.ts";
+import { configComponent, remindCommand, settingsCommand, setupCommand } from "../commands/setup.ts";
+import { tasbihCommand, tasbihComponent } from "../commands/tasbih.ts";
 import { Ctx } from "./context.ts";
-import { respond } from "./discord/ui.ts";
-import type { Env } from "./env.ts";
+import { respond } from "../discord/ui.ts";
+import type { Env } from "../env.ts";
 
 type Handler = (ctx: Ctx) => Promise<APIInteractionResponse>;
 

@@ -7,7 +7,7 @@ import { categories, hadithById, randomHadith } from "../src/content/hadith.ts";
 import { searchPlaces } from "../src/content/geo.ts";
 import { HISN } from "../src/content/hisn.ts";
 import { fetchAyah, tafsirKeyFor, translationInfo, translationKeyFor } from "../src/content/quran.ts";
-import { translator } from "../src/i18n.ts";
+import { translator } from "../src/i18n/strings.ts";
 import { hadithMessage } from "../src/views/hadith.ts";
 import { tafsirMessage, verseMessage } from "../src/views/verse.ts";
 

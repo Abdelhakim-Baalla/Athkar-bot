@@ -1,6 +1,6 @@
-import { prayerTimes, SALAH, type PrayerName } from "./content/prayer.ts";
-import { addDays, hijriDate, localParts, zonedTime } from "./content/time.ts";
-import type { Feature, Sub } from "./db.ts";
+import { prayerTimes, SALAH, type PrayerName } from "../content/prayer.ts";
+import { addDays, hijriDate, localParts, zonedTime } from "../content/time.ts";
+import type { Feature, Sub } from "../storage/db.ts";
 
 /**
  * Pure reminder planning: which events a target gets on a given day and when.

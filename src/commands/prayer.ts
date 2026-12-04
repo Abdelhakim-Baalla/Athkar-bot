@@ -3,11 +3,11 @@ import type { APIInteractionResponse } from "discord-api-types/v10";
 import { decodePlace, encodePlace, placeLabel, resolvePlace, searchPlaces, type Place } from "../content/geo.ts";
 import { METHODS, PRAYERS, prayerKey, prayerTimes, SALAH, type PrayerName } from "../content/prayer.ts";
 import { addDays, formatCivilDate, formatClock, formatHijri, hijriDate, localParts } from "../content/time.ts";
-import type { Ctx } from "../context.ts";
-import { userSubId } from "../db.ts";
+import type { Ctx } from "../interactions/context.ts";
+import { userSubId } from "../storage/db.ts";
 import { COLORS, respond, ts, type MessageData } from "../discord/ui.ts";
-import type { Translator } from "../i18n.ts";
-import { updateSub } from "../scheduler.ts";
+import type { Translator } from "../i18n/strings.ts";
+import { updateSub } from "../reminders/scheduler.ts";
 
 export interface PrayerPlace {
   name: string;

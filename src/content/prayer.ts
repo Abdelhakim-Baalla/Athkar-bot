@@ -1,4 +1,4 @@
-import type { Key } from "../i18n.ts";
+import type { Key } from "../i18n/strings.ts";
 import { CalculationMethod, CalculationParameters, Coordinates, HighLatitudeRule, Madhab, PrayerTimes } from "adhan";
 
 export const PRAYERS = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"] as const;

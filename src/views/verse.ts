@@ -2,7 +2,7 @@ import { ButtonStyle } from "../discord/constants.ts";
 import {
   fetchAyah, quranEncUrl, recitationUrl, surah, surahLabel, tafsirKeyFor, translationInfo, translationKeyFor,
 } from "../content/quran.ts";
-import type { Translator } from "../i18n.ts";
+import type { Translator } from "../i18n/strings.ts";
 import { button, chunk, COLORS, linkButton, row, textFields, truncate, type MessageData } from "../discord/ui.ts";
 
 const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";

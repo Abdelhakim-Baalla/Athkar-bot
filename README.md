@@ -43,7 +43,7 @@ Discord ──POST /interactions──▶ Cloudflare Worker ──▶ D1 (settin
 
 - **Interactions over HTTP.** Discord sends each command, button press and menu choice to `/interactions`. The Worker checks the Ed25519 signature and answers straight away, or defers and follows up when it has to fetch a text. There is no gateway connection, so nothing has to stay running.
 - **Reminders.** A cron trigger runs every minute. Each server or member has a `next_run` time; the scheduler sends what is due, works out the next time and stores it, so a run with nothing due costs a single query. A delivery log makes sure a reminder is never posted twice, and is cleared after three days.
-- **Planning** lives in [`src/plan.ts`](src/plan.ts): prayer times come from the [Adhan](https://github.com/batoulapps/adhan-js) library with the calculation method of each country, and the Hijri calendar decides the fasting reminders. The website runs this same file in the browser to show a visitor their own day.
+- **Planning** lives in [`src/reminders/plan.ts`](src/reminders/plan.ts): prayer times come from the [Adhan](https://github.com/batoulapps/adhan-js) library with the calculation method of each country, and the Hijri calendar decides the fasting reminders. The website runs this same file in the browser to show a visitor their own day.
 - **Content.** The athkar of Hisn al-Muslim and the surah list are bundled with the Worker. Verses, translations, tafsir and hadith are fetched from QuranEnc and HadeethEnc when needed.
 - **The website** is the `public/` folder, served by the same Worker. Its pictured Discord messages are rendered by the bot's own code, so the page always shows what the bot really sends.
 
@@ -102,7 +102,7 @@ npm run data        # refresh the bundled Hisn al-Muslim, surah list and languag
 npm run site        # rebuild the website's pictured messages, emoji and schedule bundle
 ```
 
-`npm run site` renders real messages with the bot's views and live texts, writes them to `public/data/fragments.json`, pre-renders them into `public/index.html` so the page reads without JavaScript, and bundles `site/schedule.ts` for the browser. Run it after changing a view or the reminder planning.
+`npm run site` renders real messages with the bot's views and live texts, writes them to `public/data/fragments.json`, pre-renders them into `public/index.html` so the page reads without JavaScript, and bundles `src/site/schedule.ts` for the browser. Run it after changing a view or the reminder planning.
 
 The site is also published at athkar-bot.netlify.app: [`netlify.toml`](netlify.toml) serves the same `public/` folder and redirects `/invite` and `/install` to Discord.
 

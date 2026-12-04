@@ -2,13 +2,13 @@ import type { APIInteractionResponse, APIEmbed } from "discord-api-types/v10";
 import { ButtonStyle } from "../discord/constants.ts";
 import { resolvePlace } from "../content/geo.ts";
 import { METHODS } from "../content/prayer.ts";
-import type { Ctx } from "../context.ts";
-import { FEATURES, featureColumn, guildSubId, userSubId, type Feature, type Sub } from "../db.ts";
+import type { Ctx } from "../interactions/context.ts";
+import { FEATURES, featureColumn, guildSubId, userSubId, type Feature, type Sub } from "../storage/db.ts";
 import { button, COLORS, linkButton, respond, row, ts, type MessageData } from "../discord/ui.ts";
-import { inviteUrl } from "../links.ts";
-import { translator, type Key, type Translator } from "../i18n.ts";
-import { isSupportedLang, localeToLang, nativeName, uiLang } from "../lang.ts";
-import { updateSub } from "../scheduler.ts";
+import { inviteUrl } from "../discord/links.ts";
+import { translator, type Key, type Translator } from "../i18n/strings.ts";
+import { isSupportedLang, localeToLang, nativeName, uiLang } from "../i18n/languages.ts";
+import { updateSub } from "../reminders/scheduler.ts";
 
 const FEATURE_UI: Record<Feature, { key: Key; emoji: string }> = {
   morning: { key: "feat_morning", emoji: "☀️" },

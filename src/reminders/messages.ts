@@ -1,18 +1,18 @@
-import { randomHadith } from "./content/hadith.ts";
-import { featuredItem, WIRDS, wirdChapter } from "./content/hisn.ts";
-import { prayerKey } from "./content/prayer.ts";
-import { ayahAt, quranEncUrl, TOTAL_AYAHS, translationKeyFor } from "./content/quran.ts";
-import { hashString, seededRandom } from "./content/text.ts";
-import { addDays, hijriDate } from "./content/time.ts";
-import type { Sub } from "./db.ts";
-import type { MessageBody } from "./discord/rest.ts";
-import { COLORS, linkButton, NO_MENTIONS, row, textFields, truncate, type MessageData } from "./discord/ui.ts";
-import { translator, type Key, type Translator } from "./i18n.ts";
-import { resolveLang, uiLang } from "./lang.ts";
+import { randomHadith } from "../content/hadith.ts";
+import { featuredItem, WIRDS, wirdChapter } from "../content/hisn.ts";
+import { prayerKey } from "../content/prayer.ts";
+import { ayahAt, quranEncUrl, TOTAL_AYAHS, translationKeyFor } from "../content/quran.ts";
+import { hashString, seededRandom } from "../content/text.ts";
+import { addDays, hijriDate } from "../content/time.ts";
+import type { Sub } from "../storage/db.ts";
+import type { MessageBody } from "../discord/rest.ts";
+import { COLORS, linkButton, NO_MENTIONS, row, textFields, truncate, type MessageData } from "../discord/ui.ts";
+import { translator, type Key, type Translator } from "../i18n/strings.ts";
+import { resolveLang, uiLang } from "../i18n/languages.ts";
 import type { PlannedEvent } from "./plan.ts";
-import { startButton } from "./views/athkar.ts";
-import { hadithMessage } from "./views/hadith.ts";
-import { verseMessage } from "./views/verse.ts";
+import { startButton } from "../views/athkar.ts";
+import { hadithMessage } from "../views/hadith.ts";
+import { verseMessage } from "../views/verse.ts";
 
 /**
  * Per-run memo: every target that shares a language reuses the same verse /

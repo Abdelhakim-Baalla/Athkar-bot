@@ -1,12 +1,12 @@
 import type { APIApplicationCommandInteractionDataOption, APIInteraction, APIInteractionResponse, APIMessageComponentInteraction } from "discord-api-types/v10";
-import { ApplicationCommandOptionType, InteractionType, MessageFlags } from "./discord/constants.ts";
-import { getSubs, guildSubId, userSubId, type Sub } from "./db.ts";
-import { DiscordRest } from "./discord/rest.ts";
-import { NO_MENTIONS, respond, type MessageData } from "./discord/ui.ts";
-import type { Env } from "./env.ts";
-import { translator, type Translator } from "./i18n.ts";
-import { resolveLang, uiLang, type UiLang } from "./lang.ts";
-import { SourceError } from "./content/quran.ts";
+import { ApplicationCommandOptionType, InteractionType, MessageFlags } from "../discord/constants.ts";
+import { getSubs, guildSubId, userSubId, type Sub } from "../storage/db.ts";
+import { DiscordRest } from "../discord/rest.ts";
+import { NO_MENTIONS, respond, type MessageData } from "../discord/ui.ts";
+import type { Env } from "../env.ts";
+import { translator, type Translator } from "../i18n/strings.ts";
+import { resolveLang, uiLang, type UiLang } from "../i18n/languages.ts";
+import { SourceError } from "../content/quran.ts";
 
 const MANAGE_GUILD = 1n << 5n;
 const ADMINISTRATOR = 1n << 3n;

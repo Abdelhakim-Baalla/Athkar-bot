@@ -1,4 +1,4 @@
-import languages from "./data/languages.json" with { type: "json" };
+import languages from "../data/languages.json" with { type: "json" };
 
 export type UiLang = "ar" | "en" | "fr";
 export interface ContentLanguage {

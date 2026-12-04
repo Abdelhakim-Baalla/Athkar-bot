@@ -1,6 +1,6 @@
 import { env } from "cloudflare:test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { getSub } from "../src/db.ts";
+import { getSub } from "../src/storage/db.ts";
 import { autocomplete, command, component, findButton, mockFetch, send } from "./helpers.ts";
 
 const HADITH = {

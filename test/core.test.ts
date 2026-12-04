@@ -1,6 +1,6 @@
 import { env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
-import { ALL_DICTS } from "../src/i18n.ts";
+import { ALL_DICTS } from "../src/i18n/strings.ts";
 import { COMMANDS } from "../src/commands/definitions.ts";
 import { callWorker, signedRequest } from "./helpers.ts";
 

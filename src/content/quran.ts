@@ -1,5 +1,5 @@
 import meta from "../data/quran-meta.json" with { type: "json" };
-import { languageInfo } from "../lang.ts";
+import { languageInfo } from "../i18n/languages.ts";
 import { normalize } from "./text.ts";
 
 export interface Surah {

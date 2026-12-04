@@ -1,10 +1,10 @@
 import type { APIInteractionResponse } from "discord-api-types/v10";
 import { MessageFlags } from "../discord/constants.ts";
 import { JUZ_STARTS, surah } from "../content/quran.ts";
-import type { Ctx } from "../context.ts";
+import type { Ctx } from "../interactions/context.ts";
 import { button, COLORS, respond, row, select, type MessageData } from "../discord/ui.ts";
-import { translator, type Translator } from "../i18n.ts";
-import { uiLang } from "../lang.ts";
+import { translator, type Translator } from "../i18n/strings.ts";
+import { uiLang } from "../i18n/languages.ts";
 
 interface Khatma {
   id: number;

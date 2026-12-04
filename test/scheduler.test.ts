@@ -2,8 +2,8 @@ import { env } from "cloudflare:test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { prayerTimes } from "../src/content/prayer.ts";
 import { zonedTime } from "../src/content/time.ts";
-import { getSub, pruneSentLog, upsertSub, type Sub } from "../src/db.ts";
-import { dueEvents, fastingReasons, nextRunAfter, planDay, runScheduler, updateSub } from "../src/scheduler.ts";
+import { getSub, pruneSentLog, upsertSub, type Sub } from "../src/storage/db.ts";
+import { dueEvents, fastingReasons, nextRunAfter, planDay, runScheduler, updateSub } from "../src/reminders/scheduler.ts";
 import { mockFetch } from "./helpers.ts";
 
 const CASA = { city: "Casablanca", country: "MA", lat: 33.5731, lon: -7.5898, tz: "Africa/Casablanca" };

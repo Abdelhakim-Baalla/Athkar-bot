@@ -1,7 +1,7 @@
 import type { APIEmbed } from "discord-api-types/v10";
 import { ButtonStyle } from "../discord/constants.ts";
 import { WIRDS, chapterTitle, isDailyWird, wirdChapter, type WirdKey } from "../content/hisn.ts";
-import type { Translator } from "../i18n.ts";
+import type { Translator } from "../i18n/strings.ts";
 import { button, COLORS, linkButton, progressBar, row, textFields, truncate, type MessageData } from "../discord/ui.ts";
 
 /** Reader state lives entirely in the button custom_id: no database round-trip per tap. */

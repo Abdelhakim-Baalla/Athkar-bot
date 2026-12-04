@@ -1,5 +1,5 @@
 import data from "../data/hisn.json" with { type: "json" };
-import type { Key } from "../i18n.ts";
+import type { Key } from "../i18n/strings.ts";
 import { normalize } from "./text.ts";
 
 export interface HisnItem {

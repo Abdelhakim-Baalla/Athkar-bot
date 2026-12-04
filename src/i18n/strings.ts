@@ -1,4 +1,4 @@
-import type { UiLang } from "./lang.ts";
+import type { UiLang } from "./languages.ts";
 
 const en = {
   // general

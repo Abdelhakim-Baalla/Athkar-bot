@@ -1,12 +1,12 @@
 import type { APIInteractionResponse } from "discord-api-types/v10";
 import { WIRDS, isDailyWird } from "../content/hisn.ts";
 import { localDay } from "../content/time.ts";
-import type { Ctx } from "../context.ts";
-import { eraseUser, userStats } from "../db.ts";
+import type { Ctx } from "../interactions/context.ts";
+import { eraseUser, userStats } from "../storage/db.ts";
 import { ButtonStyle } from "../discord/constants.ts";
 import { button, COLORS, linkButton, respond, row } from "../discord/ui.ts";
-import { GITHUB_URL, inviteUrl, SITE_URL } from "../links.ts";
-import { streaks } from "../streaks.ts";
+import { GITHUB_URL, inviteUrl, SITE_URL } from "../discord/links.ts";
+import { streaks } from "../storage/streaks.ts";
 
 export async function meCommand(ctx: Ctx): Promise<APIInteractionResponse> {
   const { t } = await ctx.lang();
