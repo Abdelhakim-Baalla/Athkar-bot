@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: monthly
     open-pull-requests-limit: 5
+    ignore:
+      # The types follow the Node version the project runs on (.nvmrc), not the newest one.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       # Wrangler, workerd, the Workers types and the test plugin move together.
       cloudflare:

@@ -9,6 +9,7 @@ Notable changes to Athkar Bot. The format follows [Keep a Changelog](https://kee
 - The source files are grouped by area: `interactions/`, `reminders/`, `storage/`, `i18n/` and `site/` inside `src/`.
 - The README is shorter, with a screenshot; the architecture and self-hosting guides move to `docs/`.
 - Old links to `/about.html` on athkar-bot.netlify.app now lead to the page's letter instead of a 404.
+- TypeScript 7 and Vitest 5. The GitHub Actions use `checkout` v7 and `setup-node` v6.
 
 ### Added
 
