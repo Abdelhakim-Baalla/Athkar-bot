@@ -1,12 +1,20 @@
 import type { APIInteractionResponse } from "discord-api-types/v10";
-import { chapterById, chapterTitle, isDailyWird, searchChapters, wirdChapter, type DailyWird, type WirdKey } from "../content/hisn.ts";
+import {
+  chapterById,
+  chapterTitle,
+  isDailyWird,
+  searchChapters,
+  wirdChapter,
+  type DailyWird,
+  type WirdKey,
+} from "../content/hisn.ts";
 import { localDay, localParts } from "../content/time.ts";
-import type { Ctx } from "../context.ts";
-import { completionDays, recordCompletion } from "../db.ts";
+import type { Ctx } from "../interactions/context.ts";
+import { completionDays, recordCompletion } from "../storage/db.ts";
 import { respond, row, textFields, truncate, type MessageData } from "../discord/ui.ts";
-import { translator, type Translator } from "../i18n.ts";
-import { uiLang } from "../lang.ts";
-import { streaks } from "../streaks.ts";
+import { translator, type Translator } from "../i18n/strings.ts";
+import { uiLang } from "../i18n/languages.ts";
+import { streaks } from "../storage/streaks.ts";
 import { parseReaderId, renderDone, renderReader, startButton, step, wirdTitle } from "../views/athkar.ts";
 
 /** Pick a sensible default wird from the local hour. */

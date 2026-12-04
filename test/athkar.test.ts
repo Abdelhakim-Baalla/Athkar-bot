@@ -2,7 +2,7 @@ import { env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { wirdChapter } from "../src/content/hisn.ts";
 import { localDay } from "../src/content/time.ts";
-import { streaks } from "../src/streaks.ts";
+import { streaks } from "../src/storage/streaks.ts";
 import { parseReaderId, step } from "../src/views/athkar.ts";
 import { command, component, findButton, send } from "./helpers.ts";
 
@@ -81,7 +81,10 @@ describe("/dua finder", () => {
 
 describe("streak maths", () => {
   it("counts consecutive days and keeps yesterday's streak alive today", () => {
-    expect(streaks(["2026-12-04", "2026-12-03", "2026-12-02", "2026-11-28"], "2026-12-04")).toEqual({ current: 3, best: 3 });
+    expect(streaks(["2026-12-04", "2026-12-03", "2026-12-02", "2026-11-28"], "2026-12-04")).toEqual({
+      current: 3,
+      best: 3,
+    });
     expect(streaks(["2026-12-03", "2026-12-02"], "2026-12-04")).toEqual({ current: 2, best: 2 });
     expect(streaks(["2026-12-01"], "2026-12-04")).toEqual({ current: 0, best: 1 });
     expect(streaks([], "2026-12-04")).toEqual({ current: 0, best: 0 });

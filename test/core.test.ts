@@ -1,6 +1,6 @@
 import { env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
-import { ALL_DICTS } from "../src/i18n.ts";
+import { ALL_DICTS } from "../src/i18n/strings.ts";
 import { COMMANDS } from "../src/commands/definitions.ts";
 import { callWorker, signedRequest } from "./helpers.ts";
 
@@ -23,7 +23,9 @@ describe("request verification", () => {
   });
 
   it("rejects unsigned requests", async () => {
-    const res = await callWorker(new Request("https://athkar.test/interactions", { method: "POST", body: '{"type":1}' }));
+    const res = await callWorker(
+      new Request("https://athkar.test/interactions", { method: "POST", body: '{"type":1}' }),
+    );
     expect(res.status).toBe(401);
   });
 
@@ -42,7 +44,9 @@ describe("translations", () => {
     it(`${lang}: every string is filled and keeps the English placeholders`, () => {
       for (const [key, value] of Object.entries(dict)) {
         expect(value, key).not.toBe("");
-        expect(placeholders(value), `${lang}.${key}`).toEqual(placeholders(ALL_DICTS.en[key as keyof typeof dict] ?? ""));
+        expect(placeholders(value), `${lang}.${key}`).toEqual(
+          placeholders(ALL_DICTS.en[key as keyof typeof dict] ?? ""),
+        );
       }
     });
   }

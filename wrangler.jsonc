@@ -7,7 +7,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/interactions", "/invite", "/install", "/health"]
+    "run_worker_first": ["/interactions", "/invite", "/install", "/health"],
   },
   // Every minute: send any reminders that are due (cheap — usually zero rows).
   "triggers": { "crons": ["* * * * *"] },
@@ -17,12 +17,12 @@
       "database_name": "athkar-bot",
       // `npx wrangler d1 create athkar-bot` prints this id.
       "database_id": "26545b6d-76fd-42da-a29c-2cfb0a0057af",
-      "migrations_dir": "migrations"
-    }
+      "migrations_dir": "migrations",
+    },
   ],
   "vars": {
-    "DISCORD_APPLICATION_ID": "1368232333349486724"
+    "DISCORD_APPLICATION_ID": "1368232333349486724",
     // DISCORD_PUBLIC_KEY and DISCORD_TOKEN are set with `wrangler secret put`.
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
 }

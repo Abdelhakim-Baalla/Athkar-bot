@@ -129,7 +129,9 @@ a:hover {
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  transition: transform 160ms var(--ease), background-color 160ms var(--ease);
+  transition:
+    transform 160ms var(--ease),
+    background-color 160ms var(--ease);
 }
 
 /* The stripe returns inside the button on hover. */
@@ -139,8 +141,10 @@ a:hover {
   inset: auto 0 0 0;
   height: 6px;
   background: var(--on-ink);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6'%3E%3Crect width='14' height='6'/%3E%3C/svg%3E") repeat-x 0 0 / 28px 6px;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6'%3E%3Crect width='14' height='6'/%3E%3C/svg%3E") repeat-x 0 0 / 28px 6px;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6'%3E%3Crect width='14' height='6'/%3E%3C/svg%3E")
+    repeat-x 0 0 / 28px 6px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6'%3E%3Crect width='14' height='6'/%3E%3C/svg%3E")
+    repeat-x 0 0 / 28px 6px;
   transform: translateY(100%);
   transition: transform 220ms var(--ease);
 }
@@ -347,7 +351,9 @@ a:hover {
   border: 0;
   padding: 0 16px;
   cursor: pointer;
-  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+  transition:
+    background-color 160ms var(--ease),
+    transform 160ms var(--ease);
 }
 
 .city select {
@@ -445,7 +451,9 @@ figcaption {
   color: var(--muted);
   cursor: pointer;
   border-bottom: 3px solid transparent;
-  transition: color 200ms var(--ease), border-color 200ms var(--ease);
+  transition:
+    color 200ms var(--ease),
+    border-color 200ms var(--ease);
 }
 
 .tabs button[aria-selected="true"] {
@@ -579,7 +587,9 @@ figcaption {
   padding: 0 16px;
   background: var(--paper-2);
   font-size: var(--s-small);
-  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
 }
 
 .seg label:hover span {
@@ -624,7 +634,9 @@ figcaption {
   width: 22px;
   height: 22px;
   background: var(--ink);
-  transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+  transition:
+    transform 200ms var(--ease),
+    background-color 200ms var(--ease);
 }
 
 .switch input:checked {
@@ -649,7 +661,9 @@ figcaption {
   background: var(--ink);
   color: var(--on-ink);
   cursor: pointer;
-  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+  transition:
+    background-color 160ms var(--ease),
+    transform 160ms var(--ease);
 }
 
 .play:hover {
@@ -980,7 +994,15 @@ figcaption {
   color: #dbdee1;
   border-radius: 8px;
   padding: 24px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Noto Sans",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32); /* taste-skill-ignore: Discord's own chrome inside a data-ui fragment */
 }
 
@@ -1040,7 +1062,9 @@ figcaption {
   font-size: 15px;
   font-weight: 500;
   color: #b5bac1;
-  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
 }
 
 .add-choice input:checked + span {
@@ -1089,7 +1113,9 @@ figcaption {
   font-weight: 600;
   font-size: 16px;
   text-decoration: none;
-  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
+  transition:
+    background-color 160ms var(--ease),
+    transform 160ms var(--ease);
 }
 
 .add-go:hover {
@@ -1140,7 +1166,15 @@ figcaption {
   --dc-link: #00a8fc;
   background: var(--dc-bg);
   color: var(--dc-text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Noto Sans",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
   font-size: 16px;
   line-height: 1.375;
   text-align: left;
@@ -1164,7 +1198,10 @@ figcaption {
   align-items: center;
   gap: 8px;
   padding: 0 16px;
-  box-shadow: 0 1px 0 rgba(4, 4, 5, 0.2), 0 1.5px 0 rgba(6, 6, 7, 0.05), 0 2px 0 rgba(4, 4, 5, 0.05); /* taste-skill-ignore: Discord's own chrome inside a data-ui fragment */
+  box-shadow:
+    0 1px 0 rgba(4, 4, 5, 0.2),
+    0 1.5px 0 rgba(6, 6, 7, 0.05),
+    0 2px 0 rgba(4, 4, 5, 0.05); /* taste-skill-ignore: Discord's own chrome inside a data-ui fragment */
   color: var(--dc-head);
   font-weight: 600;
   white-space: nowrap;
@@ -1521,7 +1558,9 @@ a.dc-title {
 /* ---- entrances ----------------------------------------------------------------- */
 
 .motion .rise {
-  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
+  transition:
+    opacity 700ms var(--ease),
+    transform 700ms var(--ease);
   transition-delay: calc(var(--i, 0) * 80ms);
 }
 

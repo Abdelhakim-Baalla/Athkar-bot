@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.webp binary
+
+# Generated files: collapsed in pull request diffs and left out of the language statistics
+package-lock.json linguist-generated
+src/data/*.json linguist-generated
+public/data/*.json linguist-generated
+public/js/schedule.js linguist-generated
+public/emoji/*.svg linguist-vendored

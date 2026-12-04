@@ -1,10 +1,10 @@
 import type { APIInteractionResponse } from "discord-api-types/v10";
 import { MessageFlags } from "../discord/constants.ts";
 import { JUZ_STARTS, surah } from "../content/quran.ts";
-import type { Ctx } from "../context.ts";
+import type { Ctx } from "../interactions/context.ts";
 import { button, COLORS, respond, row, select, type MessageData } from "../discord/ui.ts";
-import { translator, type Translator } from "../i18n.ts";
-import { uiLang } from "../lang.ts";
+import { translator, type Translator } from "../i18n/strings.ts";
+import { uiLang } from "../i18n/languages.ts";
 
 interface Khatma {
   id: number;
@@ -21,20 +21,26 @@ interface Part {
 }
 
 async function loadParts(db: D1Database, id: number): Promise<Part[]> {
-  return (await db.prepare("SELECT juz, user_id, done FROM khatma_parts WHERE khatma_id = ?").bind(id).all<Part>()).results;
+  return (await db.prepare("SELECT juz, user_id, done FROM khatma_parts WHERE khatma_id = ?").bind(id).all<Part>())
+    .results;
 }
 
 const juzLabel = (j: number, ui: string) => {
   const start = JUZ_STARTS[j - 1]!;
   const s = surah(start.surah)!;
-  return ui === "ar" ? `الجزء ${j} · سورة ${s.ar} ${start.surah}:${start.ayah}` : `Juz' ${j} · ${s.en} ${start.surah}:${start.ayah}`;
+  return ui === "ar"
+    ? `الجزء ${j} · سورة ${s.ar} ${start.surah}:${start.ayah}`
+    : `Juz' ${j} · ${s.en} ${start.surah}:${start.ayah}`;
 };
 
 export function khatmaView(k: Khatma, parts: Part[], lang: string, t: Translator): MessageData {
   const ui = uiLang(lang);
   const byJuz = new Map(parts.map((p) => [p.juz, p]));
   const cell = (j: number) => (byJuz.get(j)?.done ? "🟩" : byJuz.has(j) ? "🟨" : "⬜");
-  const grid = [0, 10, 20].map((o) => `\`${String(o + 1).padStart(2, "0")}–${o + 10}\` ${Array.from({ length: 10 }, (_, i) => cell(o + i + 1)).join("")}`);
+  const grid = [0, 10, 20].map(
+    (o) =>
+      `\`${String(o + 1).padStart(2, "0")}–${o + 10}\` ${Array.from({ length: 10 }, (_, i) => cell(o + i + 1)).join("")}`,
+  );
   const done = parts.filter((p) => p.done).length;
   const reading = parts.length - done;
   const people = new Set(parts.map((p) => p.user_id)).size;
@@ -46,7 +52,11 @@ export function khatmaView(k: Khatma, parts: Part[], lang: string, t: Translator
         {
           color: k.status === "done" ? COLORS.green : COLORS.gray,
           author: { name: `📚 ${t("khatma_title")}` },
-          description: [k.status === "done" ? t("khatma_complete", { people, days }) : t("khatma_ended"), "", ...grid].join("\n"),
+          description: [
+            k.status === "done" ? t("khatma_complete", { people, days }) : t("khatma_ended"),
+            "",
+            ...grid,
+          ].join("\n"),
         },
       ],
       components: [],
@@ -72,7 +82,14 @@ export function khatmaView(k: Khatma, parts: Part[], lang: string, t: Translator
       {
         color: COLORS.teal,
         author: { name: `📚 ${t("khatma_title")}` },
-        description: [t("khatma_desc"), "", ...grid, "", t("khatma_legend"), t("khatma_progress", { done, reading, people })].join("\n"),
+        description: [
+          t("khatma_desc"),
+          "",
+          ...grid,
+          "",
+          t("khatma_legend"),
+          t("khatma_progress", { done, reading, people }),
+        ].join("\n"),
       },
     ],
     components: [
@@ -110,7 +127,10 @@ export async function khatmaCommand(ctx: Ctx): Promise<APIInteractionResponse> {
   if (!k) return ctx.whisper("khatma_none");
   if (sub === "end") {
     if (k.started_by !== ctx.userId && !ctx.canManageGuild()) return ctx.whisper("khatma_end_denied");
-    k = await db.prepare("UPDATE khatma SET status = 'ended', finished_at = unixepoch() WHERE id = ? RETURNING *").bind(k.id).first<Khatma>();
+    k = await db
+      .prepare("UPDATE khatma SET status = 'ended', finished_at = unixepoch() WHERE id = ? RETURNING *")
+      .bind(k.id)
+      .first<Khatma>();
     return respond.message(khatmaView(k!, await loadParts(db, k!.id), lang, t));
   }
   return respond.message(khatmaView(k, await loadParts(db, k.id), lang, t));
@@ -128,7 +148,9 @@ export async function khatmaComponent(ctx: Ctx): Promise<APIInteractionResponse>
 
   // Private confirmation sent after we update the public message.
   const whisperLater = (content: string) =>
-    ctx.exec.waitUntil(ctx.rest.followup(ctx.i.token, { content, flags: MessageFlags.Ephemeral, allowed_mentions: { parse: [] } }));
+    ctx.exec.waitUntil(
+      ctx.rest.followup(ctx.i.token, { content, flags: MessageFlags.Ephemeral, allowed_mentions: { parse: [] } }),
+    );
 
   if (action === "claim") {
     const juz = Number(ctx.selectValues[0]);
@@ -152,7 +174,9 @@ export async function khatmaComponent(ctx: Ctx): Promise<APIInteractionResponse>
     const changed =
       action === "done"
         ? await db
-            .prepare("UPDATE khatma_parts SET done = 1, updated_at = unixepoch() WHERE khatma_id = ? AND user_id = ? AND done = 0 RETURNING juz")
+            .prepare(
+              "UPDATE khatma_parts SET done = 1, updated_at = unixepoch() WHERE khatma_id = ? AND user_id = ? AND done = 0 RETURNING juz",
+            )
             .bind(id, ctx.userId)
             .all<{ juz: number }>()
         : await db
@@ -165,10 +189,16 @@ export async function khatmaComponent(ctx: Ctx): Promise<APIInteractionResponse>
     let current = k;
     if (action === "done") {
       await db
-        .prepare("INSERT INTO user_stats (user_id, juz_read) VALUES (?, ?) ON CONFLICT DO UPDATE SET juz_read = juz_read + excluded.juz_read")
+        .prepare(
+          "INSERT INTO user_stats (user_id, juz_read) VALUES (?, ?) ON CONFLICT DO UPDATE SET juz_read = juz_read + excluded.juz_read",
+        )
         .bind(ctx.userId, juzs.length)
         .run();
-      const doneCount = (await db.prepare("SELECT COUNT(*) AS n FROM khatma_parts WHERE khatma_id = ? AND done = 1").bind(id).first<number>("n")) ?? 0;
+      const doneCount =
+        (await db
+          .prepare("SELECT COUNT(*) AS n FROM khatma_parts WHERE khatma_id = ? AND done = 1")
+          .bind(id)
+          .first<number>("n")) ?? 0;
       if (doneCount >= 30) {
         current = (await db
           .prepare("UPDATE khatma SET status = 'done', finished_at = unixepoch() WHERE id = ? RETURNING *")

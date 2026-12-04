@@ -4,7 +4,7 @@ import { prayerTimes } from "../src/content/prayer.ts";
 import { ayahAt, JUZ_STARTS, searchSurahs, stepAyah } from "../src/content/quran.ts";
 import { decodePlace, encodePlace } from "../src/content/geo.ts";
 import { formatClock, hijriDate, localParts, zonedTime } from "../src/content/time.ts";
-import { localeToLang, resolveLang, searchLanguages, uiLang } from "../src/lang.ts";
+import { localeToLang, resolveLang, searchLanguages, uiLang } from "../src/i18n/languages.ts";
 
 describe("Quran structure", () => {
   it("finds surahs by English name, Arabic name or number", () => {

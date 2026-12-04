@@ -1,18 +1,18 @@
-import { randomHadith } from "./content/hadith.ts";
-import { featuredItem, WIRDS, wirdChapter } from "./content/hisn.ts";
-import { prayerKey } from "./content/prayer.ts";
-import { ayahAt, quranEncUrl, TOTAL_AYAHS, translationKeyFor } from "./content/quran.ts";
-import { hashString, seededRandom } from "./content/text.ts";
-import { addDays, hijriDate } from "./content/time.ts";
-import type { Sub } from "./db.ts";
-import type { MessageBody } from "./discord/rest.ts";
-import { COLORS, linkButton, NO_MENTIONS, row, textFields, truncate, type MessageData } from "./discord/ui.ts";
-import { translator, type Key, type Translator } from "./i18n.ts";
-import { resolveLang, uiLang } from "./lang.ts";
+import { randomHadith } from "../content/hadith.ts";
+import { featuredItem, WIRDS, wirdChapter } from "../content/hisn.ts";
+import { prayerKey } from "../content/prayer.ts";
+import { ayahAt, quranEncUrl, TOTAL_AYAHS, translationKeyFor } from "../content/quran.ts";
+import { hashString, seededRandom } from "../content/text.ts";
+import { addDays, hijriDate } from "../content/time.ts";
+import type { Sub } from "../storage/db.ts";
+import type { MessageBody } from "../discord/rest.ts";
+import { COLORS, linkButton, NO_MENTIONS, row, textFields, truncate, type MessageData } from "../discord/ui.ts";
+import { translator, type Key, type Translator } from "../i18n/strings.ts";
+import { resolveLang, uiLang } from "../i18n/languages.ts";
 import type { PlannedEvent } from "./plan.ts";
-import { startButton } from "./views/athkar.ts";
-import { hadithMessage } from "./views/hadith.ts";
-import { verseMessage } from "./views/verse.ts";
+import { startButton } from "../views/athkar.ts";
+import { hadithMessage } from "../views/hadith.ts";
+import { verseMessage } from "../views/verse.ts";
 
 /**
  * Per-run memo: every target that shares a language reuses the same verse /
@@ -36,7 +36,8 @@ export class ContentMemo {
 const dayNumber = (day: string) => Math.floor(Date.parse(`${day}T00:00:00Z`) / 86_400_000);
 
 /** Same verse/hadith of the day for everyone (on a given local day), so results are shared and cached. */
-export const verseOfTheDay = (day: string) => ayahAt(Math.floor(seededRandom(hashString(`verse:${day}`))() * TOTAL_AYAHS));
+export const verseOfTheDay = (day: string) =>
+  ayahAt(Math.floor(seededRandom(hashString(`verse:${day}`))() * TOTAL_AYAHS));
 
 function withMention(sub: Sub, body: MessageData): MessageBody {
   const base = { ...body, allowed_mentions: NO_MENTIONS } as MessageBody;
@@ -122,12 +123,16 @@ export async function buildReminder(sub: Sub, ev: PlannedEvent, memo: ContentMem
       const tomorrow = addDays(y, m, d, 1);
       const month = hijriDate(tomorrow.year, tomorrow.month, tomorrow.day, sub.hijri_offset ?? 0, ui).monthName;
       const lines = (ev.fast ?? []).map((r) => t(FAST_KEYS[r], { month }));
-      return withMention(sub, { embeds: [{ color: COLORS.night, title: t("r_fast_title"), description: lines.join("\n") }] });
+      return withMention(sub, {
+        embeds: [{ color: COLORS.night, title: t("r_fast_title"), description: lines.join("\n") }],
+      });
     }
 
     default: {
       if (ev.prayer) {
-        return withMention(sub, { content: t("r_prayer", { prayer: t(prayerKey(ev.prayer)), city: sub.city ?? sub.tz }) });
+        return withMention(sub, {
+          content: t("r_prayer", { prayer: t(prayerKey(ev.prayer)), city: sub.city ?? sub.tz }),
+        });
       }
       throw new Error(`unknown event ${ev.event}`);
     }

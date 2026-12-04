@@ -1,4 +1,14 @@
-import type { APIActionRowComponent, APIButtonComponent, APIComponentInMessageActionRow, APIEmbed, APIInteractionResponse, APIInteractionResponseCallbackData, APIApplicationCommandOptionChoice, APISelectMenuOption, APIStringSelectComponent } from "discord-api-types/v10";
+import type {
+  APIActionRowComponent,
+  APIButtonComponent,
+  APIComponentInMessageActionRow,
+  APIEmbed,
+  APIInteractionResponse,
+  APIInteractionResponseCallbackData,
+  APIApplicationCommandOptionChoice,
+  APISelectMenuOption,
+  APIStringSelectComponent,
+} from "discord-api-types/v10";
 import { ButtonStyle, ComponentType, InteractionResponseType, MessageFlags } from "./constants.ts";
 
 export const COLORS = {

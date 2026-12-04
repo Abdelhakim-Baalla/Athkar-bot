@@ -29,17 +29,19 @@ export interface LocalParts {
 }
 
 export function localParts(date: Date, tz: string): LocalParts {
-  const f = dtf(`parts:${tz}`, () =>
-    new Intl.DateTimeFormat("en-US", {
-      timeZone: tz,
-      hourCycle: "h23",
-      year: "numeric",
-      month: "numeric",
-      day: "numeric",
-      hour: "numeric",
-      minute: "numeric",
-      weekday: "short",
-    }),
+  const f = dtf(
+    `parts:${tz}`,
+    () =>
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: tz,
+        hourCycle: "h23",
+        year: "numeric",
+        month: "numeric",
+        day: "numeric",
+        hour: "numeric",
+        minute: "numeric",
+        weekday: "short",
+      }),
   );
   const p = Object.fromEntries(f.formatToParts(date).map((x) => [x.type, x.value]));
   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -89,18 +91,21 @@ export interface HijriDate {
 /** Umm al-Qura Hijri date for a local civil day, with a ±days adjustment for local moon sighting. */
 export function hijriDate(year: number, month: number, day: number, offsetDays: number, locale: string): HijriDate {
   const noon = new Date(Date.UTC(year, month - 1, day + offsetDays, 12));
-  const num = dtf("hijri:num", () =>
-    new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", {
-      timeZone: "UTC",
-      day: "numeric",
-      month: "numeric",
-      year: "numeric",
-    }),
+  const num = dtf(
+    "hijri:num",
+    () =>
+      new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn", {
+        timeZone: "UTC",
+        day: "numeric",
+        month: "numeric",
+        year: "numeric",
+      }),
   );
   const p = Object.fromEntries(num.formatToParts(noon).map((x) => [x.type, x.value]));
   const loc = locale === "ar" ? "ar-SA" : locale === "fr" ? "fr" : "en";
-  const name = dtf(`hijri:name:${loc}`, () =>
-    new Intl.DateTimeFormat(`${loc}-u-ca-islamic-umalqura`, { timeZone: "UTC", month: "long" }),
+  const name = dtf(
+    `hijri:name:${loc}`,
+    () => new Intl.DateTimeFormat(`${loc}-u-ca-islamic-umalqura`, { timeZone: "UTC", month: "long" }),
   );
   return {
     day: Number(p.day),
@@ -115,15 +120,18 @@ export function formatHijri(h: HijriDate, ui: string): string {
 }
 
 export function formatClock(date: Date, tz: string): string {
-  const f = dtf(`clock:${tz}`, () =>
-    new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
+  const f = dtf(
+    `clock:${tz}`,
+    () => new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }),
   );
   return f.format(date);
 }
 
 export function formatCivilDate(date: Date, tz: string, ui: string): string {
   const loc = ui === "ar" ? "ar-MA-u-nu-latn" : ui === "fr" ? "fr-FR" : "en-GB";
-  return dtf(`civil:${tz}:${loc}`, () =>
-    new Intl.DateTimeFormat(loc, { timeZone: tz, weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+  return dtf(
+    `civil:${tz}:${loc}`,
+    () =>
+      new Intl.DateTimeFormat(loc, { timeZone: tz, weekday: "long", day: "numeric", month: "long", year: "numeric" }),
   ).format(date);
 }

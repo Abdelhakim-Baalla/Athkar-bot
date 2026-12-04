@@ -1,12 +1,17 @@
-import type { APIApplicationCommandInteractionDataOption, APIInteraction, APIInteractionResponse, APIMessageComponentInteraction } from "discord-api-types/v10";
-import { ApplicationCommandOptionType, InteractionType, MessageFlags } from "./discord/constants.ts";
-import { getSubs, guildSubId, userSubId, type Sub } from "./db.ts";
-import { DiscordRest } from "./discord/rest.ts";
-import { NO_MENTIONS, respond, type MessageData } from "./discord/ui.ts";
-import type { Env } from "./env.ts";
-import { translator, type Translator } from "./i18n.ts";
-import { resolveLang, uiLang, type UiLang } from "./lang.ts";
-import { SourceError } from "./content/quran.ts";
+import type {
+  APIApplicationCommandInteractionDataOption,
+  APIInteraction,
+  APIInteractionResponse,
+  APIMessageComponentInteraction,
+} from "discord-api-types/v10";
+import { ApplicationCommandOptionType, InteractionType, MessageFlags } from "../discord/constants.ts";
+import { getSubs, guildSubId, userSubId, type Sub } from "../storage/db.ts";
+import { DiscordRest } from "../discord/rest.ts";
+import { NO_MENTIONS, respond, type MessageData } from "../discord/ui.ts";
+import type { Env } from "../env.ts";
+import { translator, type Translator } from "../i18n/strings.ts";
+import { resolveLang, uiLang, type UiLang } from "../i18n/languages.ts";
+import { SourceError } from "../content/quran.ts";
 
 const MANAGE_GUILD = 1n << 5n;
 const ADMINISTRATOR = 1n << 3n;
@@ -37,7 +42,10 @@ export class Ctx {
     this.settingsPromise ??= (async () => {
       const ids = [userSubId(this.userId), ...(this.guildId ? [guildSubId(this.guildId)] : [])];
       const rows = await getSubs(this.env.DB, ids);
-      return { user: rows.get(ids[0]!) ?? null, guild: this.guildId ? (rows.get(guildSubId(this.guildId)) ?? null) : null };
+      return {
+        user: rows.get(ids[0]!) ?? null,
+        guild: this.guildId ? (rows.get(guildSubId(this.guildId)) ?? null) : null,
+      };
     })();
     return this.settingsPromise;
   }
@@ -53,7 +61,11 @@ export class Ctx {
     return this.langCache;
   }
 
-  static langFrom(user: string | null | undefined, guild: string | null | undefined, locale: string | null | undefined) {
+  static langFrom(
+    user: string | null | undefined,
+    guild: string | null | undefined,
+    locale: string | null | undefined,
+  ) {
     const lang = resolveLang(user, guild, locale);
     const ui = uiLang(lang);
     return { lang, ui, t: translator(ui) };
@@ -92,7 +104,10 @@ export class Ctx {
   }
 
   get subcommand(): string | null {
-    if (this.i.type !== InteractionType.ApplicationCommand && this.i.type !== InteractionType.ApplicationCommandAutocomplete)
+    if (
+      this.i.type !== InteractionType.ApplicationCommand &&
+      this.i.type !== InteractionType.ApplicationCommandAutocomplete
+    )
       return null;
     const first = (this.i.data as { options?: APIApplicationCommandInteractionDataOption[] }).options?.[0];
     return first?.type === ApplicationCommandOptionType.Subcommand ? first.name : null;
@@ -100,7 +115,10 @@ export class Ctx {
 
   /** Flattened options (subcommand options included). */
   get options(): Record<string, OptionValue> {
-    if (this.i.type !== InteractionType.ApplicationCommand && this.i.type !== InteractionType.ApplicationCommandAutocomplete)
+    if (
+      this.i.type !== InteractionType.ApplicationCommand &&
+      this.i.type !== InteractionType.ApplicationCommandAutocomplete
+    )
       return {};
     const out: Record<string, OptionValue> = {};
     const walk = (opts?: APIApplicationCommandInteractionDataOption[]) => {
@@ -141,7 +159,10 @@ export class Ctx {
           console.error("deferred work failed", err);
           const { t } = await this.lang().catch(() => Ctx.langFrom(null, null, null));
           body = {
-            content: err instanceof SourceError ? `⚠️ ${t("error_source", { source: err.source })}` : `⚠️ ${t("error_generic")}`,
+            content:
+              err instanceof SourceError
+                ? `⚠️ ${t("error_source", { source: err.source })}`
+                : `⚠️ ${t("error_generic")}`,
             embeds: [],
             components: [],
           };

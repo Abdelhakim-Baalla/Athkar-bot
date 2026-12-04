@@ -2,10 +2,10 @@ import type { APIInteraction } from "discord-api-types/v10";
 import { verifyDiscordRequest } from "./discord/verify.ts";
 import { json } from "./discord/ui.ts";
 import type { Env } from "./env.ts";
-import { handleInteraction } from "./interactions.ts";
-import { inviteUrl, userInstallUrl } from "./links.ts";
-import { pruneSentLog } from "./db.ts";
-import { runScheduler } from "./scheduler.ts";
+import { handleInteraction } from "./interactions/router.ts";
+import { inviteUrl, userInstallUrl } from "./discord/links.ts";
+import { pruneSentLog } from "./storage/db.ts";
+import { runScheduler } from "./reminders/scheduler.ts";
 
 export default {
   async fetch(request, env, ctx): Promise<Response> {
@@ -32,6 +32,7 @@ export default {
       }),
     );
     // Once a day, drop delivery-log rows older than three days.
-    if (now.getUTCHours() === 3 && now.getUTCMinutes() === 30) ctx.waitUntil(pruneSentLog(env.DB, Math.floor(now.getTime() / 1000)));
+    if (now.getUTCHours() === 3 && now.getUTCMinutes() === 30)
+      ctx.waitUntil(pruneSentLog(env.DB, Math.floor(now.getTime() / 1000)));
   },
 } satisfies ExportedHandler<Env>;

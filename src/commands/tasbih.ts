@@ -1,9 +1,9 @@
 import type { APIInteractionResponse } from "discord-api-types/v10";
 import { ButtonStyle } from "../discord/constants.ts";
-import type { Ctx } from "../context.ts";
+import type { Ctx } from "../interactions/context.ts";
 import { button, COLORS, progressBar, respond, row, type MessageData } from "../discord/ui.ts";
-import { translator, type Translator } from "../i18n.ts";
-import { uiLang } from "../lang.ts";
+import { translator, type Translator } from "../i18n/strings.ts";
+import { uiLang } from "../i18n/languages.ts";
 
 /** Short, well-known phrases of dhikr. */
 export const PHRASES = {
@@ -80,16 +80,21 @@ export async function tasbihComponent(ctx: Ctx): Promise<APIInteractionResponse>
   if (r) {
     await db.batch([
       db
-        .prepare("INSERT INTO tasbih_users (tasbih_id, user_id, count) VALUES (?, ?, 1) ON CONFLICT DO UPDATE SET count = count + 1")
+        .prepare(
+          "INSERT INTO tasbih_users (tasbih_id, user_id, count) VALUES (?, ?, 1) ON CONFLICT DO UPDATE SET count = count + 1",
+        )
         .bind(id, ctx.userId),
       db
-        .prepare("INSERT INTO user_stats (user_id, tasbih_total) VALUES (?, 1) ON CONFLICT DO UPDATE SET tasbih_total = tasbih_total + 1")
+        .prepare(
+          "INSERT INTO user_stats (user_id, tasbih_total) VALUES (?, 1) ON CONFLICT DO UPDATE SET tasbih_total = tasbih_total + 1",
+        )
         .bind(ctx.userId),
     ]);
   } else {
     r = await db.prepare("SELECT id, phrase, goal, count FROM tasbih WHERE id = ?").bind(id).first<TasbihRow>();
     if (!r) return ctx.whisper("unknown_action");
   }
-  const people = (await db.prepare("SELECT COUNT(*) AS n FROM tasbih_users WHERE tasbih_id = ?").bind(id).first<number>("n")) ?? 0;
+  const people =
+    (await db.prepare("SELECT COUNT(*) AS n FROM tasbih_users WHERE tasbih_id = ?").bind(id).first<number>("n")) ?? 0;
   return respond.update(tasbihView(r, people, lang, t));
 }

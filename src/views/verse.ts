@@ -1,14 +1,22 @@
 import { ButtonStyle } from "../discord/constants.ts";
 import {
-  fetchAyah, quranEncUrl, recitationUrl, surah, surahLabel, tafsirKeyFor, translationInfo, translationKeyFor,
+  fetchAyah,
+  quranEncUrl,
+  recitationUrl,
+  surah,
+  surahLabel,
+  tafsirKeyFor,
+  translationInfo,
+  translationKeyFor,
 } from "../content/quran.ts";
-import type { Translator } from "../i18n.ts";
+import type { Translator } from "../i18n/strings.ts";
 import { button, chunk, COLORS, linkButton, row, textFields, truncate, type MessageData } from "../discord/ui.ts";
 
 const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 export const arabicNumber = (n: number) => String(n).replace(/\d/g, (d) => AR_DIGITS[Number(d)]!);
 
-export const verseId = (action: "taf" | "prev" | "next", s: number, a: number, lang: string) => `qv:${action}:${s}:${a}:${lang}`;
+export const verseId = (action: "taf" | "prev" | "next", s: number, a: number, lang: string) =>
+  `qv:${action}:${s}:${a}:${lang}`;
 
 export async function verseMessage(
   s: number,
@@ -27,7 +35,9 @@ export async function verseMessage(
   if (key && ayah.translation) fields.push(...textFields(info?.title ?? key, ayah.translation, 3));
   if (key && ayah.footnotes) fields.push({ name: t("label_footnotes"), value: truncate(ayah.footnotes, 1024) });
 
-  const footer = key ? `QuranEnc.com — ${info?.title ?? key}${info?.version ? ` · v${info.version}` : ""}` : "QuranEnc.com";
+  const footer = key
+    ? `QuranEnc.com — ${info?.title ?? key}${info?.version ? ` · v${info.version}` : ""}`
+    : "QuranEnc.com";
   return {
     embeds: [
       {
@@ -57,7 +67,13 @@ const TAFSIR_NAMES: Record<string, string> = {
   arabic_mokhtasar: "المختصر في تفسير القرآن الكريم",
 };
 
-export async function tafsirMessage(s: number, a: number, lang: string, t: Translator, ui: string): Promise<MessageData> {
+export async function tafsirMessage(
+  s: number,
+  a: number,
+  lang: string,
+  t: Translator,
+  ui: string,
+): Promise<MessageData> {
   const sur = surah(s)!;
   const { key, arabic } = tafsirKeyFor(lang);
   const ayah = await fetchAyah(key, s, a);

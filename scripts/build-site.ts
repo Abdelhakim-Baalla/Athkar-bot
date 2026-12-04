@@ -7,7 +7,7 @@
  *  - pre-renders the default state of each fragment into public/*.html
  *    between <!--frag:name--> markers, so the page reads without JavaScript;
  *  - downloads the Twemoji images those messages use into public/emoji/;
- *  - bundles site/schedule.ts into public/js/schedule.js.
+ *  - bundles src/site/schedule.ts into public/js/schedule.js.
  *
  *   npm run site
  */
@@ -19,12 +19,12 @@ import { panel } from "../src/commands/setup.ts";
 import { prayerView } from "../src/commands/prayer.ts";
 import { tasbihView } from "../src/commands/tasbih.ts";
 import { khatmaView } from "../src/commands/khatma.ts";
-import type { Sub } from "../src/db.ts";
+import type { Sub } from "../src/storage/db.ts";
 import type { MessageData } from "../src/discord/ui.ts";
-import { ALL_DICTS, translator } from "../src/i18n.ts";
-import { uiLang } from "../src/lang.ts";
-import { planDay } from "../src/plan.ts";
-import { buildReminder, ContentMemo } from "../src/reminders.ts";
+import { ALL_DICTS, translator } from "../src/i18n/strings.ts";
+import { uiLang } from "../src/i18n/languages.ts";
+import { planDay } from "../src/reminders/plan.ts";
+import { buildReminder, ContentMemo } from "../src/reminders/messages.ts";
 import { addDays, hijriDate, localParts } from "../src/content/time.ts";
 import { METHODS, prayerTimes } from "../src/content/prayer.ts";
 import { renderReader } from "../src/views/athkar.ts";
@@ -50,11 +50,29 @@ const DEFAULT_CITY = CITIES[0] as { name: string; lat: number; lon: number; tz: 
 const TOKEN_TIME = 1999999999; // replaced in the browser by the real next reminder
 
 const baseSub = (over: Partial<Sub>): Sub => ({
-  id: "g:1", kind: "guild", channel_id: "1", role_id: null, lang: "en",
-  city: DEFAULT_CITY.name, country: DEFAULT_CITY.cc, lat: DEFAULT_CITY.lat, lon: DEFAULT_CITY.lon, tz: DEFAULT_CITY.tz,
-  method: null, asr_hanafi: 0, hijri_offset: 0,
-  f_morning: 1, f_evening: 1, f_verse: 1, f_hadith: 1, f_friday: 1, f_fasting: 1, f_prayers: 0,
-  next_run: null, fails: 0, ...over,
+  id: "g:1",
+  kind: "guild",
+  channel_id: "1",
+  role_id: null,
+  lang: "en",
+  city: DEFAULT_CITY.name,
+  country: DEFAULT_CITY.cc,
+  lat: DEFAULT_CITY.lat,
+  lon: DEFAULT_CITY.lon,
+  tz: DEFAULT_CITY.tz,
+  method: null,
+  asr_hanafi: 0,
+  hijri_offset: 0,
+  f_morning: 1,
+  f_evening: 1,
+  f_verse: 1,
+  f_hadith: 1,
+  f_friday: 1,
+  f_fasting: 1,
+  f_prayers: 0,
+  next_run: null,
+  fails: 0,
+  ...over,
 });
 
 const t = translator("en");
@@ -82,7 +100,12 @@ const remind = panel(baseSub({ id: "u:1", kind: "user", channel_id: "2", next_ru
 
 console.log("Rendering readers…");
 // Short dhikr, mid-count, so the square crop shows the whole message and its counter.
-const READER_AT = { morning: { i: 11, c: 1 }, evening: { i: 22, c: 2 }, sleep: { i: 6, c: 0 }, tasbih: { i: 16, c: 33 } };
+const READER_AT = {
+  morning: { i: 11, c: 1 },
+  evening: { i: 22, c: 2 },
+  sleep: { i: 6, c: 0 },
+  tasbih: { i: 16, c: 33 },
+};
 const reader = Object.fromEntries(
   Object.entries(READER_AT).map(([name, at]) => [
     name,
@@ -110,8 +133,16 @@ console.log();
 
 console.log("Rendering prayer, tasbih and khatma…");
 const prayer = prayerView(
-  { name: "Casablanca, Morocco", lat: DEFAULT_CITY.lat, lon: DEFAULT_CITY.lon, tz: DEFAULT_CITY.tz, country: DEFAULT_CITY.cc },
-  t, "en", now,
+  {
+    name: "Casablanca, Morocco",
+    lat: DEFAULT_CITY.lat,
+    lon: DEFAULT_CITY.lon,
+    tz: DEFAULT_CITY.tz,
+    country: DEFAULT_CITY.cc,
+  },
+  t,
+  "en",
+  now,
 );
 const tasbih = tasbihView({ id: "1", phrase: "tasbih_hamd", goal: 100, count: 64 }, 7, "en", t);
 const MEMBERS = ["11", "12", "13", "14", "15", "16", "17"];
@@ -120,8 +151,17 @@ const parts = [
   ...[10, 11, 12, 14, 15, 18, 21].map((juz, i) => ({ juz, user_id: MEMBERS[i]!, done: 0 })),
 ];
 const khatma = khatmaView(
-  { id: 1, guild_id: "1", started_by: "11", status: "active", created_at: Math.floor(now.getTime() / 1000) - 5 * 86400, finished_at: null },
-  parts, "en", t,
+  {
+    id: 1,
+    guild_id: "1",
+    started_by: "11",
+    status: "active",
+    created_at: Math.floor(now.getTime() / 1000) - 5 * 86400,
+    finished_at: null,
+  },
+  parts,
+  "en",
+  t,
 );
 
 const strings = Object.fromEntries(
@@ -186,15 +226,28 @@ for (const page of ["public/index.html"]) {
     const fn = render[name];
     return fn ? `<!--frag:${name}-->${fn()}<!--/frag-->` : whole;
   });
-  html = html.replace(/(<span data-bind="(\w+)">)[^<]*(<\/span>)/g, (whole, open: string, key: string, close: string) =>
-    key in texts ? `${open}${texts[key]}${close}` : whole,
+  html = html.replace(
+    /(<span data-bind="(\w+)">)[^<]*(<\/span>)/g,
+    (whole, open: string, key: string, close: string) => (key in texts ? `${open}${texts[key]}${close}` : whole),
   );
   await writeFile(file, html);
 }
 
 // ---- browser bundle ------------------------------------------------------------
-execFileSync("npx", ["esbuild", "site/schedule.ts", "--bundle", "--format=esm", "--minify", "--target=es2022", "--outfile=public/js/schedule.js"], {
-  cwd: root,
-  stdio: "inherit",
-});
+execFileSync(
+  "npx",
+  [
+    "esbuild",
+    "src/site/schedule.ts",
+    "--bundle",
+    "--format=esm",
+    "--minify",
+    "--target=es2022",
+    "--outfile=public/js/schedule.js",
+  ],
+  {
+    cwd: root,
+    stdio: "inherit",
+  },
+);
 console.log("Site content built.");

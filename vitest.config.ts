@@ -4,7 +4,9 @@ import { defineConfig } from "vitest/config";
 
 // A throwaway Ed25519 key pair so tests can sign interactions exactly like Discord does.
 const { publicKey, privateKey } = generateKeyPairSync("ed25519");
-const publicKeyHex = Buffer.from(publicKey.export({ format: "der", type: "spki" })).subarray(-32).toString("hex");
+const publicKeyHex = Buffer.from(publicKey.export({ format: "der", type: "spki" }))
+  .subarray(-32)
+  .toString("hex");
 const privateKeyPkcs8 = Buffer.from(privateKey.export({ format: "der", type: "pkcs8" })).toString("base64");
 
 export default defineConfig(async () => ({

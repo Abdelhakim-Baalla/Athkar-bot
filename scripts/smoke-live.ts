@@ -7,7 +7,7 @@ import { categories, hadithById, randomHadith } from "../src/content/hadith.ts";
 import { searchPlaces } from "../src/content/geo.ts";
 import { HISN } from "../src/content/hisn.ts";
 import { fetchAyah, tafsirKeyFor, translationInfo, translationKeyFor } from "../src/content/quran.ts";
-import { translator } from "../src/i18n.ts";
+import { translator } from "../src/i18n/strings.ts";
 import { hadithMessage } from "../src/views/hadith.ts";
 import { tafsirMessage, verseMessage } from "../src/views/verse.ts";
 
@@ -44,7 +44,10 @@ for (const lang of ["ar", "fr", "en", "id"]) {
     return `${key}: ${msg.embeds![0]!.description}`;
   });
 }
-await check("Verse view (ar)", async () => (await verseMessage(1, 1, "ar", translator("ar"), "ar")).embeds![0]!.description!);
+await check(
+  "Verse view (ar)",
+  async () => (await verseMessage(1, 1, "ar", translator("ar"), "ar")).embeds![0]!.description!,
+);
 await check("HadeethEnc categories (fr)", async () => `${(await categories("fr")).length} categories`);
 await check("HadeethEnc random (fr)", async () => {
   const h = await randomHadith("fr", Math.random);
@@ -55,7 +58,10 @@ await check("HadeethEnc by id, unsupported language falls back", async () => {
   const h = await hadithById("ber", "6274");
   return `lang=${h.lang} ${h.title}`;
 });
-await check("HadeethEnc random in 'Morning and Evening Dhikr' (ar)", async () => (await randomHadith("ar", Math.random, "301")).hadeeth);
+await check(
+  "HadeethEnc random in 'Morning and Evening Dhikr' (ar)",
+  async () => (await randomHadith("ar", Math.random, "301")).hadeeth,
+);
 await check("Open-Meteo geocoding", async () => {
   const p = await searchPlaces("Casablanca", "fr", 3);
   return p.map((x) => `${x.name} ${x.cc} ${x.tz}`).join(" | ");

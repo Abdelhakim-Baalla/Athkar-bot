@@ -1,9 +1,9 @@
 import type { APIInteractionResponse } from "discord-api-types/v10";
 import { hadithById, randomHadith, searchCategories } from "../content/hadith.ts";
-import type { Ctx } from "../context.ts";
+import type { Ctx } from "../interactions/context.ts";
 import { respond } from "../discord/ui.ts";
-import { translator } from "../i18n.ts";
-import { uiLang } from "../lang.ts";
+import { translator } from "../i18n/strings.ts";
+import { uiLang } from "../i18n/languages.ts";
 import { hadithDetailMessage, hadithMessage } from "../views/hadith.ts";
 import { languageAutocomplete, languageOption } from "./common.ts";
 

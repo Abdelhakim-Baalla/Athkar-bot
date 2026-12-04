@@ -1,9 +1,9 @@
 import type { APIInteractionResponse } from "discord-api-types/v10";
 import { ayahAt, searchSurahs, stepAyah, surah, TOTAL_AYAHS } from "../content/quran.ts";
-import type { Ctx } from "../context.ts";
+import type { Ctx } from "../interactions/context.ts";
 import { respond } from "../discord/ui.ts";
-import { translator } from "../i18n.ts";
-import { uiLang } from "../lang.ts";
+import { translator } from "../i18n/strings.ts";
+import { uiLang } from "../i18n/languages.ts";
 import { tafsirMessage, verseMessage } from "../views/verse.ts";
 import { languageAutocomplete, languageOption } from "./common.ts";
 
@@ -17,7 +17,8 @@ export async function verseCommand(ctx: Ctx): Promise<APIInteractionResponse> {
     const sur = surah(s);
     if (!sur) return ctx.whisper("surah_unknown");
     const a = Number(ctx.options.ayah ?? 1);
-    if (a < 1 || a > sur.ayahs) return respond.message({ content: t("ayah_out_of_range", { surah: sur.en, n: sur.ayahs }) }, true);
+    if (a < 1 || a > sur.ayahs)
+      return respond.message({ content: t("ayah_out_of_range", { surah: sur.en, n: sur.ayahs }) }, true);
     pos = { s, a };
   }
   return ctx.defer(respond.defer(), () => verseMessage(pos.s, pos.a, lang, t, ui));

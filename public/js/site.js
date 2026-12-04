@@ -25,18 +25,20 @@ function entrances() {
   // enters, so nothing the visitor has not reached yet ever sits hidden.
   const reveal = new IntersectionObserver(
     (entries) => {
-      for (const e of entries) if (e.isIntersecting) {
-        requestAnimationFrame(() => e.target.classList.add("in"));
-        reveal.unobserve(e.target);
-        arm.unobserve(e.target);
-      }
+      for (const e of entries)
+        if (e.isIntersecting) {
+          requestAnimationFrame(() => e.target.classList.add("in"));
+          reveal.unobserve(e.target);
+          arm.unobserve(e.target);
+        }
     },
     { rootMargin: "0px 0px -6% 0px" },
   );
   const arm = new IntersectionObserver(
     (entries) => {
       // Armed within a screen below the viewport; disarmed again if the visitor turns back first.
-      for (const e of entries) if (!e.target.classList.contains("in")) e.target.classList.toggle("armed", e.isIntersecting);
+      for (const e of entries)
+        if (!e.target.classList.contains("in")) e.target.classList.toggle("armed", e.isIntersecting);
     },
     { rootMargin: "0px 0px 100% 0px" },
   );
@@ -202,18 +204,24 @@ function initOutput() {
   }
 
   function markListen(on) {
-    for (const b of $$(".dc-btn--link", out)) if (b.textContent.includes("Listen") || b.textContent.includes("Écouter") || b.textContent.includes("استمع")) b.classList.toggle("is-pressed", on);
+    for (const b of $$(".dc-btn--link", out))
+      if (b.textContent.includes("Listen") || b.textContent.includes("Écouter") || b.textContent.includes("استمع"))
+        b.classList.toggle("is-pressed", on);
   }
 
-  $$("#lang input").forEach((r) => r.addEventListener("change", () => {
-    state.lang = r.value;
-    render();
-  }));
-  $$("#kind input").forEach((r) => r.addEventListener("change", () => {
-    state.kind = r.value;
-    explainLabel.textContent = state.kind === "verse" ? "Show the tafsir" : "Show the explanation";
-    render();
-  }));
+  $$("#lang input").forEach((r) =>
+    r.addEventListener("change", () => {
+      state.lang = r.value;
+      render();
+    }),
+  );
+  $$("#kind input").forEach((r) =>
+    r.addEventListener("change", () => {
+      state.kind = r.value;
+      explainLabel.textContent = state.kind === "verse" ? "Show the tafsir" : "Show the explanation";
+      render();
+    }),
+  );
   explain.addEventListener("change", () => {
     state.explain = explain.checked;
     render();
@@ -256,7 +264,12 @@ function initCommands() {
     tasbih: () => renderMessage(F.tasbih, { ...o, command: "tasbih", user: "Yusuf" }),
     khatma: () => renderMessage(F.khatma, { ...o, command: "khatma", user: "Amina" }),
     setup: () => renderMessage(setupFor(), { ...o, ephemeral: true, command: "setup" }),
-    remind: () => renderMessage(fillTokens(F.remind, casa, nextReminder(makePlan(lib, casa))), { ...o, ephemeral: true, command: "remind" }),
+    remind: () =>
+      renderMessage(fillTokens(F.remind, casa, nextReminder(makePlan(lib, casa))), {
+        ...o,
+        ephemeral: true,
+        command: "remind",
+      }),
   };
   let current = "athkar";
   let timer;

@@ -1,5 +1,14 @@
-import type { APIApplicationCommandIntegerOption, APIApplicationCommandStringOption, RESTPutAPIApplicationCommandsJSONBody } from "discord-api-types/v10";
-import { ApplicationCommandOptionType as T, ApplicationIntegrationType, ChannelType, InteractionContextType } from "../discord/constants.ts";
+import type {
+  APIApplicationCommandIntegerOption,
+  APIApplicationCommandStringOption,
+  RESTPutAPIApplicationCommandsJSONBody,
+} from "discord-api-types/v10";
+import {
+  ApplicationCommandOptionType as T,
+  ApplicationIntegrationType,
+  ChannelType,
+  InteractionContextType,
+} from "../discord/constants.ts";
 import { METHODS } from "../content/prayer.ts";
 import { PHRASES } from "./tasbih.ts";
 
@@ -45,7 +54,10 @@ const methodOpt: APIApplicationCommandStringOption = {
   name: "method",
   description: "Prayer-time calculation method (default: by country)",
   description_localizations: fr("Méthode de calcul des horaires (par défaut : selon le pays)"),
-  choices: [{ name: "Automatic (by country)", value: "auto" }, ...Object.entries(METHODS).map(([value, m]) => ({ name: m.label, value }))],
+  choices: [
+    { name: "Automatic (by country)", value: "auto" },
+    ...Object.entries(METHODS).map(([value, m]) => ({ name: m.label, value })),
+  ],
 };
 const hijriOpt: APIApplicationCommandIntegerOption = {
   type: T.Integer,
@@ -76,9 +88,21 @@ export const COMMANDS: RESTPutAPIApplicationCommandsJSONBody = [
         choices: [
           { name: "☀️ Morning · أذكار الصباح", name_localizations: fr("☀️ Matin · أذكار الصباح"), value: "morning" },
           { name: "🌙 Evening · أذكار المساء", name_localizations: fr("🌙 Soir · أذكار المساء"), value: "evening" },
-          { name: "🛏️ Before sleep · أذكار النوم", name_localizations: fr("🛏️ Avant de dormir · أذكار النوم"), value: "sleep" },
-          { name: "🌅 Waking up · أذكار الاستيقاظ", name_localizations: fr("🌅 Réveil · أذكار الاستيقاظ"), value: "waking" },
-          { name: "🕌 After prayer · أذكار بعد الصلاة", name_localizations: fr("🕌 Après la prière · أذكار بعد الصلاة"), value: "prayer" },
+          {
+            name: "🛏️ Before sleep · أذكار النوم",
+            name_localizations: fr("🛏️ Avant de dormir · أذكار النوم"),
+            value: "sleep",
+          },
+          {
+            name: "🌅 Waking up · أذكار الاستيقاظ",
+            name_localizations: fr("🌅 Réveil · أذكار الاستيقاظ"),
+            value: "waking",
+          },
+          {
+            name: "🕌 After prayer · أذكار بعد الصلاة",
+            name_localizations: fr("🕌 Après la prière · أذكار بعد الصلاة"),
+            value: "prayer",
+          },
         ],
       },
       shareOpt,
@@ -179,9 +203,24 @@ export const COMMANDS: RESTPutAPIApplicationCommandsJSONBody = [
     description: "Complete the Quran together — one juz' each",
     description_localizations: fr("Terminer le Coran ensemble — un juz' chacun"),
     options: [
-      { type: T.Subcommand, name: "start", description: "Start a new khatma", description_localizations: fr("Lancer une khatma") },
-      { type: T.Subcommand, name: "status", description: "Show the current khatma", description_localizations: fr("Afficher la khatma en cours") },
-      { type: T.Subcommand, name: "end", description: "End the current khatma", description_localizations: fr("Arrêter la khatma en cours") },
+      {
+        type: T.Subcommand,
+        name: "start",
+        description: "Start a new khatma",
+        description_localizations: fr("Lancer une khatma"),
+      },
+      {
+        type: T.Subcommand,
+        name: "status",
+        description: "Show the current khatma",
+        description_localizations: fr("Afficher la khatma en cours"),
+      },
+      {
+        type: T.Subcommand,
+        name: "end",
+        description: "End the current khatma",
+        description_localizations: fr("Arrêter la khatma en cours"),
+      },
     ],
     ...SERVER_ONLY,
   },
@@ -232,5 +271,10 @@ export const COMMANDS: RESTPutAPIApplicationCommandsJSONBody = [
     ...EVERYWHERE,
   },
   { name: "help", description: "All commands", description_localizations: fr("Toutes les commandes"), ...EVERYWHERE },
-  { name: "about", description: "Sources and credits", description_localizations: fr("Sources et remerciements"), ...EVERYWHERE },
+  {
+    name: "about",
+    description: "Sources and credits",
+    description_localizations: fr("Sources et remerciements"),
+    ...EVERYWHERE,
+  },
 ];

@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      # Wrangler, workerd, the Workers types and the test plugin move together.
+      cloudflare:
+        patterns: ["wrangler", "@cloudflare/*"]
+      dev-tools:
+        dependency-type: development
+        exclude-patterns: ["wrangler", "@cloudflare/*"]
+      runtime:
+        dependency-type: production
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

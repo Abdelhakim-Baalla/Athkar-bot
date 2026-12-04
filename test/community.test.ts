@@ -17,7 +17,9 @@ describe("/tasbih collective counter", () => {
     expect(last.data.embeds[0].description).toContain("3 taking part");
     expect(findButton(last.data, "tsb:").disabled).toBe(true);
 
-    const total = await env.DB.prepare("SELECT SUM(tasbih_total) AS n FROM user_stats WHERE user_id IN ('u0','u1','u2')").first("n");
+    const total = await env.DB.prepare(
+      "SELECT SUM(tasbih_total) AS n FROM user_stats WHERE user_id IN ('u0','u1','u2')",
+    ).first("n");
     expect(total).toBe(10);
   });
 });
@@ -62,7 +64,9 @@ describe("/khatma", () => {
     await send(command("khatma", {}, { guildId: "g-end", userId: "owner" }, "start"));
     const denied = await send(command("khatma", {}, { guildId: "g-end", userId: "random" }, "end"));
     expect(denied.data.content).toContain("Only the person");
-    const ok = await send(command("khatma", {}, { guildId: "g-end", userId: "mod", permissions: String(1 << 5) }, "end"));
+    const ok = await send(
+      command("khatma", {}, { guildId: "g-end", userId: "mod", permissions: String(1 << 5) }, "end"),
+    );
     expect(ok.data.embeds[0].description).toContain("ended");
   });
 });
@@ -72,7 +76,9 @@ describe("/me delete my data", () => {
     const me = "eraser";
     const db = env.DB;
     await db.batch([
-      db.prepare("INSERT INTO subs (id, kind, channel_id, city, tz) VALUES ('u:eraser', 'user', 'dm', 'Rabat', 'Africa/Casablanca')"),
+      db.prepare(
+        "INSERT INTO subs (id, kind, channel_id, city, tz) VALUES ('u:eraser', 'user', 'dm', 'Rabat', 'Africa/Casablanca')",
+      ),
       db.prepare("INSERT INTO sent_log (sub_id, event, day) VALUES ('u:eraser', 'morning', '2026-12-04')"),
       db.prepare("INSERT INTO completions (user_id, wird, day) VALUES ('eraser', 'morning', '2026-12-04')"),
       db.prepare("INSERT INTO completions (user_id, wird, day) VALUES ('keeper', 'morning', '2026-12-04')"),

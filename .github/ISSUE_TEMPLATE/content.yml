@@ -1,0 +1,41 @@
+name: A wrong text, translation or time
+description: A verse, hadith, dhikr, translation, prayer time or Hijri date looks wrong.
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Jazakum Allahu khayran for checking. The texts come from Hisn al-Muslim, QuranEnc and HadeethEnc and are shown as they publish them, so a mistake may be at the source; the link below helps find out.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - A dhikr or du'a
+        - A verse, translation or tafsir
+        - A hadith or its explanation
+        - A prayer time
+        - The Hijri date or a fasting reminder
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Which one
+      description: The chapter or dhikr, the surah and verse with the translation's language, the hadith's number, or your city for a prayer time.
+      placeholder: Al-Baqarah 2:255, French translation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What the bot shows, and what it should show. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: A reliable reference
+      description: A link to the correct text or time, such as quranenc.com, hadeethenc.com, or your local mosque's timetable.

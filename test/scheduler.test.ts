@@ -2,8 +2,15 @@ import { env } from "cloudflare:test";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { prayerTimes } from "../src/content/prayer.ts";
 import { zonedTime } from "../src/content/time.ts";
-import { getSub, pruneSentLog, upsertSub, type Sub } from "../src/db.ts";
-import { dueEvents, fastingReasons, nextRunAfter, planDay, runScheduler, updateSub } from "../src/scheduler.ts";
+import { getSub, pruneSentLog, upsertSub, type Sub } from "../src/storage/db.ts";
+import {
+  dueEvents,
+  fastingReasons,
+  nextRunAfter,
+  planDay,
+  runScheduler,
+  updateSub,
+} from "../src/reminders/scheduler.ts";
 import { mockFetch } from "./helpers.ts";
 
 const CASA = { city: "Casablanca", country: "MA", lat: 33.5731, lon: -7.5898, tz: "Africa/Casablanca" };
@@ -11,9 +18,28 @@ const FRIDAY = { year: 2026, month: 12, day: 4, weekday: 5 };
 const sec = (d: Date) => Math.floor(d.getTime() / 1000);
 
 const baseSub = (patch: Partial<Sub> = {}): Sub => ({
-  id: "g:1", kind: "guild", channel_id: "chan-1", role_id: null, lang: "en", method: null, asr_hanafi: 0, hijri_offset: 0,
-  f_morning: 1, f_evening: 1, f_verse: 1, f_hadith: 1, f_friday: 1, f_fasting: 1, f_prayers: 0, next_run: null, fails: 0,
-  city: null, country: null, lat: null, lon: null, tz: "UTC",
+  id: "g:1",
+  kind: "guild",
+  channel_id: "chan-1",
+  role_id: null,
+  lang: "en",
+  method: null,
+  asr_hanafi: 0,
+  hijri_offset: 0,
+  f_morning: 1,
+  f_evening: 1,
+  f_verse: 1,
+  f_hadith: 1,
+  f_friday: 1,
+  f_fasting: 1,
+  f_prayers: 0,
+  next_run: null,
+  fails: 0,
+  city: null,
+  country: null,
+  lat: null,
+  lon: null,
+  tz: "UTC",
   ...patch,
 });
 
@@ -37,7 +63,11 @@ describe("planning a day", () => {
     expect(fixed.some((e) => e.event === "friday")).toBe(false);
     const withCity = planDay(baseSub({ ...CASA, f_prayers: 1 }), FRIDAY);
     expect(withCity.filter((e) => e.event.startsWith("prayer_")).map((e) => e.event)).toEqual([
-      "prayer_fajr", "prayer_dhuhr", "prayer_asr", "prayer_maghrib", "prayer_isha",
+      "prayer_fajr",
+      "prayer_dhuhr",
+      "prayer_asr",
+      "prayer_maghrib",
+      "prayer_isha",
     ]);
   });
 
@@ -67,13 +97,30 @@ describe("cron runner", () => {
     discordStatus = 200;
     discordBody = { id: "m1" };
     fetchMock = mockFetch([
-      [/discord\.com\/api\/v10\/channels\/.+\/messages/, () => new Response(JSON.stringify(discordBody), { status: discordStatus })],
-      [/quranenc\.com\/api\/v1\/translation\/aya\//, (url) => ({
-        result: { sura: url.split("/").at(-2), aya: url.split("/").at(-1), arabic_text: "ARABIC", translation: "TRANSLATION", footnotes: "" },
-      })],
-      [/quranenc\.com\/api\/v1\/translations\/list/, () => ({
-        translations: [{ key: "english_rwwad", title: "English - Rowwad", version: "1.0.21", language_iso_code: "en" }],
-      })],
+      [
+        /discord\.com\/api\/v10\/channels\/.+\/messages/,
+        () => new Response(JSON.stringify(discordBody), { status: discordStatus }),
+      ],
+      [
+        /quranenc\.com\/api\/v1\/translation\/aya\//,
+        (url) => ({
+          result: {
+            sura: url.split("/").at(-2),
+            aya: url.split("/").at(-1),
+            arabic_text: "ARABIC",
+            translation: "TRANSLATION",
+            footnotes: "",
+          },
+        }),
+      ],
+      [
+        /quranenc\.com\/api\/v1\/translations\/list/,
+        () => ({
+          translations: [
+            { key: "english_rwwad", title: "English - Rowwad", version: "1.0.21", language_iso_code: "en" },
+          ],
+        }),
+      ],
     ]);
   });
   afterEach(() => vi.restoreAllMocks());
