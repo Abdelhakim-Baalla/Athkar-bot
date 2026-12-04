@@ -18,6 +18,17 @@
   status = 302
   force = true
 
+# Pages of the old site.
+[[redirects]]
+  from = "/about.html"
+  to = "/#letter"
+  status = 301
+
+[[redirects]]
+  from = "/about"
+  to = "/#letter"
+  status = 301
+
 [[headers]]
   for = "/data/*"
   [headers.values]
