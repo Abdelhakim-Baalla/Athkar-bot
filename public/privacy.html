@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Athkar Bot</title>
+<meta name="description" content="Everything Athkar Bot keeps about servers and members, why it keeps it, for how long, and how to delete it.">
+<meta name="theme-color" content="#14545d">
+<link rel="icon" href="/img/avatar.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="doc-top">
+  <a class="home" href="/"><img src="/img/avatar.png" width="44" height="44" alt="">Athkar Bot</a>
+  <a href="/terms">Terms of use</a>
+</header>
+
+<main id="main" class="doc">
+  <h1>Privacy</h1>
+  <p class="updated">Last updated 4 December 2026</p>
+
+  <p>Athkar Bot is a free, open-source Discord bot made by Abdelhakim Baalla. It keeps only what it needs to post reminders at the right time and to count your dhikr. It cannot read your messages, it shows no ads, it has no trackers, and nothing it keeps is sold or shared.</p>
+
+  <h2>What the bot can see</h2>
+  <p>The bot does not sit in your server reading the chat. Discord sends it only what you do with it: a command you run, a button you press, a menu you choose from. With each of these Discord includes your user ID, your display name and avatar, your Discord language, and the server and channel you are in. The bot uses these to answer and keeps only the IDs listed below.</p>
+
+  <h2>What it keeps</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A server’s settings: the server ID, the reminder channel ID, the role to mention if one is set, the language, the city name, its country, coordinates and time zone, the prayer calculation method, the Asr method, the Hijri date adjustment, and which reminders are on</td>
+        <td>To post each reminder in the right channel at the right time</td>
+        <td>While the server uses the bot. Write to us to delete them sooner.</td>
+      </tr>
+      <tr>
+        <td>Your own settings, if you use <strong>/remind</strong> or choose a language or city: your user ID, the ID of your direct-message channel with the bot, and the same settings as above</td>
+        <td>To send reminders to you directly and answer you in your language</td>
+        <td>Until you delete your data</td>
+      </tr>
+      <tr>
+        <td>The days you finished a set of athkar (morning, evening, before sleep and the others), with your user ID</td>
+        <td>To show your streaks in <strong>/me</strong></td>
+        <td>Until you delete your data</td>
+      </tr>
+      <tr>
+        <td>Your lifetime tasbih total and the number of juz’ you have read in khatmas</td>
+        <td>To show them in <strong>/me</strong></td>
+        <td>Until you delete your data</td>
+      </tr>
+      <tr>
+        <td>Each shared tasbih counter: the server ID, the phrase, the goal, the total, who started it and how many each member counted</td>
+        <td>To run the counter everyone taps together</td>
+        <td>The counter stays in the server. Your share goes when you delete your data.</td>
+      </tr>
+      <tr>
+        <td>Each server khatma: the server ID, who started it, and which juz’ each member claimed and finished</td>
+        <td>To share out the 30 juz’ and show who is reading what</td>
+        <td>The khatma stays in the server. When you delete your data your unfinished claims are released, and the juz’ you finished stay counted without your ID.</td>
+      </tr>
+      <tr>
+        <td>A delivery log: which reminder went to which server or member on which day</td>
+        <td>So a reminder is never posted twice</td>
+        <td>Three days</td>
+      </tr>
+      <tr>
+        <td>Error logs, which can contain a server or user ID</td>
+        <td>To find and fix failures</td>
+        <td>A few days, kept by Cloudflare</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>The bot does not keep message content, usernames, avatars, email addresses or IP addresses. The location it keeps is the city you type, with that city’s coordinates, never the position of your device.</p>
+
+  <h2>Who else is involved</h2>
+  <ul>
+    <li><strong>Cloudflare</strong> runs the bot and stores its database. <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare’s privacy policy</a>.</li>
+    <li><strong>Discord</strong> delivers your commands to the bot and its messages to you. <a href="https://discord.com/privacy" rel="noopener">Discord’s privacy policy</a>.</li>
+    <li><strong>Open-Meteo</strong> receives the city name you type when you search for a city, and nothing else.</li>
+    <li><strong>QuranEnc</strong> and <strong>HadeethEnc</strong> supply verses, translations and hadith. The bot asks them for a text, never with anything about you. The athkar of Hisn al-Muslim are part of the bot itself.</li>
+  </ul>
+
+  <h2>This website</h2>
+  <p>The site sets no cookies and runs no analytics. Its fonts come from Google Fonts, so your browser asks Google for them and Google sees your IP address. The play button loads the recitation from EveryAyah. “Use my location” on the home page works inside your browser only: the position is used to draw the schedule on the page and is never sent anywhere.</p>
+
+  <h2>Deleting your data</h2>
+  <ul>
+    <li><strong>Everything about you, at once:</strong> run <strong>/me</strong>, press <strong>Delete my data</strong> and confirm. Your settings, direct-message reminders, streaks, tasbih total, juz’ count and tasbih shares are deleted straight away.</li>
+    <li><strong>A server’s reminders:</strong> a member with Manage Server can turn them off with <strong>/setup</strong>. Removing the bot from the server stops everything. To delete a server’s settings entirely, write to us with the server ID.</li>
+    <li><strong>Anything else:</strong> write to <a href="mailto:abdelhakimbaalla50@gmail.com">abdelhakimbaalla50@gmail.com</a> or open an issue on <a href="https://github.com/Abdelhakim-Baalla/Athkar-bot/issues" rel="noopener">GitHub</a>. We answer within 30 days.</li>
+  </ul>
+
+  <h2>Age</h2>
+  <p>Discord requires its users to be at least 13, or older where local law says so. Athkar Bot follows the same rule.</p>
+
+  <h2>Changes</h2>
+  <p>When this page changes, the date at the top changes with it. The bot’s code is public on <a href="https://github.com/Abdelhakim-Baalla/Athkar-bot" rel="noopener">GitHub</a>, including the exact list of what its database stores.</p>
+  <div class="foot-space" aria-hidden="true"></div>
+</main>
+
+<footer class="site-foot">
+  <span>Athkar Bot, free and open source</span>
+  <nav aria-label="Footer">
+    <a href="/#commands">Commands</a>
+    <a href="/#sources">Sources</a>
+    <a href="https://github.com/Abdelhakim-Baalla/Athkar-bot" rel="noopener">GitHub</a>
+    <a href="/terms">Terms</a>
+  </nav>
+  <span class="end">2026 · <a href="/privacy" aria-current="page">Privacy</a></span>
+</footer>
+</body>
+</html>

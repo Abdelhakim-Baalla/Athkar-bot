@@ -1,0 +1,24 @@
+# The landing page is also served from athkar-bot.netlify.app, the address the old site used.
+# The Worker serves the same ./public folder; these redirects stand in for its /invite and /install
+# routes. Keep them in step with src/links.ts.
+
+[build]
+  publish = "public"
+  command = ""
+
+[[redirects]]
+  from = "/invite"
+  to = "https://discord.com/oauth2/authorize?client_id=1368232333349486724&permissions=19456&integration_type=0&scope=bot+applications.commands"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/install"
+  to = "https://discord.com/oauth2/authorize?client_id=1368232333349486724&integration_type=1&scope=applications.commands"
+  status = 302
+  force = true
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

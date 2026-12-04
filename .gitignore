@@ -1,15 +1,17 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Environment files
+node_modules/
+.wrangler/
+dist/
+coverage/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
 .env
 .env.*
-
-# IDE specific
-.vscode/
-.idea/
-
-# Other
+!.env.example
 *.log
+.DS_Store
+legacy/
+.taste-skill/
+assets/
+.impeccable/hook.cache.json
+.impeccable/config.local.json

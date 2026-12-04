@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athkar Bot — morning and evening athkar for Discord</title>
+<meta name="description" content="A free Discord bot that posts the morning and evening athkar after Fajr and Asr in your city, reads them with you one by one, and brings Quran and hadith in 77 languages.">
+<meta name="theme-color" content="#14545d">
+<link rel="icon" href="/img/avatar.png" type="image/png">
+<meta property="og:title" content="Athkar Bot — morning and evening athkar for Discord">
+<meta property="og:description" content="Posted after Fajr and Asr in your city. Free, no ads, open source.">
+<meta property="og:image" content="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+
+  <div class="stage-wrap">
+    <div class="col-read">
+      <header class="card hero">
+        <div class="stripe count" aria-hidden="true"></div>
+        <div class="card-body">
+          <img class="wordmark" src="/img/logo.png" width="500" height="500" alt="Athkar Bot logo: an open book under a rising sun, with the words أذكار الصباح والمساء">
+          <h1>Morning and evening athkar for Discord</h1>
+          <p class="lede">A free Discord bot that posts the athkar after Fajr and Asr in your city, then reads them with you, one dhikr at a time.</p>
+          <a class="btn" href="/invite">Add to your server</a>
+        </div>
+        <nav class="hero-links" aria-label="Quick links">
+          <a href="/install">Add to my account</a>
+          <a href="#commands">Commands</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </header>
+
+      <section class="how" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">A day in your server</h2>
+
+        <div class="step is-active" data-state="setup">
+          <p class="step-title">First, tell it your city.</p>
+          <p>A server manager runs <strong>/setup</strong> with a channel and a city. The times come from the city’s coordinates, with the calculation method of its country: <span data-bind="method">Ministry of Habous (Morocco)</span> for <span data-bind="city">Casablanca</span>.</p>
+          <div class="city" hidden>
+            <label for="city">See today’s schedule for</label>
+            <select id="city" name="city"></select>
+            <button type="button" id="locate">Use my location</button>
+            <span class="city-note" id="city-note" aria-live="polite">Your location is used on this page only and never leaves your browser.</span>
+          </div>
+          <figure class="step-fig">
+            <img src="/img/astrolabe-toledo-1067.jpg" width="720" height="840" loading="lazy" alt="A brass astrolabe with pierced star pointers over an engraved plate">
+            <figcaption>An astrolabe made in Toledo in 1067 by Ibrahim ibn Said al-Sahli. Instruments like it told the hours of prayer; the bot works the same sums for your city.</figcaption>
+          </figure>
+        </div>
+
+        <div class="step" data-state="morning">
+          <p class="step-time" aria-hidden="true"><span data-bind="morning">06:06</span></p>
+          <p class="step-title">After Fajr, the morning athkar.</p>
+          <p>Fajr in <span data-bind="city">Casablanca</span> is at <span data-bind="fajr">05:46</span> today, so the post arrives at <strong><span data-bind="morning">06:06</span></strong>. It carries one dhikr to read straight away and a button that opens a private reader for anyone who wants all of them.</p>
+        </div>
+
+        <div class="step" data-state="evening">
+          <p class="step-time" aria-hidden="true"><span data-bind="evening">15:23</span></p>
+          <p class="step-title">A verse at ten, then the evening athkar after Asr.</p>
+          <p>The verse of the day arrives at <span data-bind="verse">10:00</span>, with its translation. Asr is at <span data-bind="asr">15:03</span>, so the evening athkar come at <strong><span data-bind="evening">15:23</span></strong>. <span data-bind="friday">It is Friday, so Surah Al-Kahf came at 08:00, and a reminder comes in the last hour before Maghrib, at 16:27.</span></p>
+        </div>
+
+        <div class="step" data-state="night">
+          <p class="step-time" aria-hidden="true"><span data-bind="hadith">21:00</span></p>
+          <p class="step-title">At night, a hadith and a word on fasting.</p>
+          <p>A hadith from HadeethEnc at <span data-bind="hadith">21:00</span>, with its explanation one tap away. <span data-bind="fast">Tomorrow is not a Sunnah fast. On the eve of a Monday, a Thursday or the White Days, a reminder would come at Isha, 18:45.</span></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="col-stage">
+      <div class="stage">
+        <div class="discord channel" data-ui aria-label="A Discord channel called athkar, showing today’s posts from Athkar Bot">
+          <div class="ch-head">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.99 3.16A1 1 0 1 0 9 2.84L8.15 8H4a1 1 0 0 0 0 2h3.82l-.67 4H3a1 1 0 1 0 0 2h3.82l-.8 4.84a1 1 0 0 0 1.97.32L8.85 16h4.97l-.8 4.84a1 1 0 0 0 1.97.32l.86-5.16H20a1 1 0 1 0 0-2h-3.82l.67-4H21a1 1 0 1 0 0-2h-3.82l.8-4.84a1 1 0 1 0-1.97-.32L15.15 8h-4.97l.8-4.84ZM14.15 14l.67-4H9.85l-.67 4h4.97Z" clip-rule="evenodd"/></svg>
+            <span>athkar</span>
+            <span class="ch-topic">Daily remembrance, posted by Athkar Bot</span>
+          </div>
+          <div class="ch-scroll">
+            <div class="ch-list" id="channel"><!--frag:channel--><div class="ch-day">Yesterday</div><div class="dc-msg has-reply" data-msg="setup"><div class="dc-reply"><span class="dc-reply-user">Maryam</span> used <span class="dc-reply-cmd">/setup</span></div><img class="dc-avatar" src="/img/avatar.png" alt="" width="40" height="40"><div class="dc-body"><div class="dc-head"><span class="dc-name">Athkar Bot</span><span class="dc-app">App</span><span class="dc-time" data-at="0">Yesterday at 21:40</span></div><div class="dc-embed" style="--bar:#1f8a70"><div class="dc-title"><img class="dc-emoji" src="/emoji/2699.svg" alt="⚙️" draggable="false"> Athkar Bot · server reminders</div><div class="dc-desc"><img class="dc-emoji" src="/emoji/1f4e8.svg" alt="📨" draggable="false"> Channel: <span class="dc-mention">#athkar</span><br><img class="dc-emoji" src="/emoji/1f4cd.svg" alt="📍" draggable="false"> Casablanca · Africa/Casablanca<br><img class="dc-emoji" src="/emoji/1f310.svg" alt="🌐" draggable="false"> English<br><img class="dc-emoji" src="/emoji/23f0.svg" alt="⏰" draggable="false"> Next reminder <span class="dc-ts" data-ts="1796397780" data-style="R">in 5 hours</span><br><br><span class="dc-sub"><img class="dc-emoji" src="/emoji/2600.svg" alt="☀️" draggable="false"> Morning: 20 min after Fajr · <img class="dc-emoji" src="/emoji/1f319.svg" alt="🌙" draggable="false"> Evening: 20 min after Asr · <img class="dc-emoji" src="/emoji/1f4d6.svg" alt="📖" draggable="false"> Verse 10:00 · <img class="dc-emoji" src="/emoji/1f4dc.svg" alt="📜" draggable="false"> Hadith 21:00 · <img class="dc-emoji" src="/emoji/1f54c.svg" alt="🕌" draggable="false"> Fridays 08:00 &amp; the last hour before Maghrib · <img class="dc-emoji" src="/emoji/1f319.svg" alt="🌙" draggable="false"> Fasting eve: at Isha</span><br><br>Tap a button to turn a reminder on or off.</div></div><div class="dc-rows"><div class="dc-row"><span class="dc-btn dc-btn--success" data-id="cfg:g:morning"><img class="dc-emoji" src="/emoji/2600.svg" alt="☀️" draggable="false"><span>Morning</span></span><span class="dc-btn dc-btn--success" data-id="cfg:g:evening"><img class="dc-emoji" src="/emoji/1f319.svg" alt="🌙" draggable="false"><span>Evening</span></span><span class="dc-btn dc-btn--success" data-id="cfg:g:verse"><img class="dc-emoji" src="/emoji/1f4d6.svg" alt="📖" draggable="false"><span>Daily verse</span></span><span class="dc-btn dc-btn--success" data-id="cfg:g:hadith"><img class="dc-emoji" src="/emoji/1f4dc.svg" alt="📜" draggable="false"><span>Daily hadith</span></span></div><div class="dc-row"><span class="dc-btn dc-btn--success" data-id="cfg:g:friday"><img class="dc-emoji" src="/emoji/1f54c.svg" alt="🕌" draggable="false"><span>Jumu&#39;ah</span></span><span class="dc-btn dc-btn--success" data-id="cfg:g:fasting"><img class="dc-emoji" src="/emoji/1f318.svg" alt="🌘" draggable="false"><span>Sunnah fasts</span></span><span class="dc-btn dc-btn--secondary" data-id="cfg:g:prayers"><img class="dc-emoji" src="/emoji/1f514.svg" alt="🔔" draggable="false"><span>Prayer times</span></span><span class="dc-btn dc-btn--danger" data-id="cfg:g:off"><img class="dc-emoji" src="/emoji/23f9.svg" alt="⏹️" draggable="false"><span>Stop reminders</span></span></div></div><div class="dc-eph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C5.6 5 2.2 10.6 2 11.5c.2.9 3.6 6.5 10 6.5s9.8-5.6 10-6.5C21.8 10.6 18.4 5 12 5Zm0 10.5a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>Only you can see this · <span class="dc-link">Dismiss message</span></div></div></div><div class="ch-day">Today</div><div class="dc-msg" data-msg="morning"><img class="dc-avatar" src="/img/avatar.png" alt="" width="40" height="40"><div class="dc-body"><div class="dc-head"><span class="dc-name">Athkar Bot</span><span class="dc-app">App</span><span class="dc-time" data-at="1796364360">Today at 06:06</span></div><div class="dc-embed" style="--bar:#f2a65a"><div class="dc-author"><img class="dc-emoji" src="/emoji/2600.svg" alt="☀️" draggable="false"> Morning athkar</div><div class="dc-title">Start your day with the remembrance of Allah.</div><div class="dc-desc"><strong>Today&#39;s dhikr</strong><br>((اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ)). [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]</div><div class="dc-fields"><div class="dc-field"><div class="dc-fname">Translation (English)</div><div class="dc-fvalue">(O Allah, by your leave we have reached the morning and by Your leave we have reached the evening, by Your leave we live and die and unto You is our resurrection.)[In the evening:](O Allah, by Your leave we have reached the evening and by Your leave we have reached the morning, by Your leave we live and die and unto You is our return.)</div></div></div><div class="dc-footer">Hisn al-Muslim · hisnmuslim.com</div></div><div class="dc-rows"><div class="dc-row"><span class="dc-btn dc-btn--success" data-id="ath:start:morning:0:0:0:en"><img class="dc-emoji" src="/emoji/1f4ff.svg" alt="📿" draggable="false"><span>Start reading</span></span><span class="dc-btn dc-btn--link"><img class="dc-emoji" src="/emoji/1f50a.svg" alt="🔊" draggable="false"><span>Listen</span><svg class="dc-ext" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2a1 1 0 1 0 0 2h3.6l-7.3 7.3a1 1 0 0 0 1.4 1.4L20 5.4V9a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1h-6Z"/><path fill="currentColor" d="M5 5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6a1 1 0 1 0-2 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6a1 1 0 1 0 0-2H5Z"/></svg></span></div></div></div></div><div class="dc-msg" data-msg="friday"><img class="dc-avatar" src="/img/avatar.png" alt="" width="40" height="40"><div class="dc-body"><div class="dc-head"><span class="dc-name">Athkar Bot</span><span class="dc-app">App</span><span class="dc-time" data-at="1796371200">Today at 08:00</span></div><div class="dc-embed" style="--bar:#c9a227"><div class="dc-title"><img class="dc-emoji" src="/emoji/1f54c.svg" alt="🕌" draggable="false"> Jumu&#39;ah Mubarak</div><div class="dc-desc">Remember to read <strong>Surah Al-Kahf</strong> today and to send abundant salawat upon the Prophet ﷺ.</div></div><div class="dc-rows"><div class="dc-row"><span class="dc-btn dc-btn--link"><img class="dc-emoji" src="/emoji/1f4d6.svg" alt="📖" draggable="false"><span>Surah Al-Kahf</span><svg class="dc-ext" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2a1 1 0 1 0 0 2h3.6l-7.3 7.3a1 1 0 0 0 1.4 1.4L20 5.4V9a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1h-6Z"/><path fill="currentColor" d="M5 5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6a1 1 0 1 0-2 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6a1 1 0 1 0 0-2H5Z"/></svg></span></div></div></div></div><div class="dc-msg" data-msg="verse"><img class="dc-avatar" src="/img/avatar.png" alt="" width="40" height="40"><div class="dc-body"><div class="dc-head"><span class="dc-name">Athkar Bot</span><span class="dc-app">App</span><span class="dc-time" data-at="1796378400">Today at 10:00</span></div><div class="dc-embed" style="--bar:#1f8a70"><div class="dc-author"><img class="dc-emoji" src="/emoji/1f4d6.svg" alt="📖" draggable="false"> Verse of the day</div><a class="dc-title" href="https://quranenc.com/en/browse/english_rwwad/26#51" rel="noopener" target="_blank">Ash-Shu&#39;araa (الشُّعَرَاءِ) · 26:51</a><div class="dc-desc" dir="rtl">إِنَّا نَطۡمَعُ أَن يَغۡفِرَ لَنَا رَبُّنَا خَطَٰيَٰنَآ أَن كُنَّآ أَوَّلَ ٱلۡمُؤۡمِنِينَ ﴿٥١﴾</div><div class="dc-fields"><div class="dc-field"><div class="dc-fname">English Translation - Rowwad Translation Center</div><div class="dc-fvalue">We hope that our Lord will forgive us our sins, as we are the first of the believers.”</div></div></div><div class="dc-footer">QuranEnc.com — English Translation - Rowwad Translation Center · v1.0.21</div></div><div class="dc-rows"><div class="dc-row"><span class="dc-btn dc-btn--primary" data-id="qv:taf:26:51:en"><img class="dc-emoji" src="/emoji/1f4d6.svg" alt="📖" draggable="false"><span>Tafsir</span></span><span class="dc-btn dc-btn--secondary" data-id="qv:prev:26:51:en"><img class="dc-emoji" src="/emoji/25c0.svg" alt="◀️" draggable="false"><span>Previous</span></span><span class="dc-btn dc-btn--secondary" data-id="qv:next:26:51:en"><img class="dc-emoji" src="/emoji/25b6.svg" alt="▶️" draggable="false"><span>Next</span></span><span class="dc-btn dc-btn--link"><img class="dc-emoji" src="/emoji/1f50a.svg" alt="🔊" draggable="false"><span>Listen</span><svg class="dc-ext" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2a1 1 0 1 0 0 2h3.6l-7.3 7.3a1 1 0 0 0 1.4 1.4L20 5.4V9a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1h-6Z"/><path fill="currentColor" d="M5 5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6a1 1 0 1 0-2 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6a1 1 0 1 0 0-2H5Z"/></svg></span><span class="dc-btn dc-btn--link"><img class="dc-emoji" src="/emoji/1f517.svg" alt="🔗" draggable="false"><span>QuranEnc</span><svg class="dc-ext" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2a1 1 0 1 0 0 2h3.6l-7.3 7.3a1 1 0 0 0 1.4 1.4L20 5.4V9a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1h-6Z"/><path fill="currentColor" d="M5 5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6a1 1 0 1 0-2 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6a1 1 0 1 0 0-2H5Z"/></svg></span></div></div></div></div><div class="dc-msg" data-msg="evening"><img class="dc-avatar" src="/img/avatar.png" alt="" width="40" height="40"><div class="dc-body"><div class="dc-head"><span class="dc-name">Athkar Bot</span><span class="dc-app">App</span><span class="dc-time" data-at="1796397780">Today at 15:23</span></div><div class="dc-embed" style="--bar:#3b4a8c"><div class="dc-author"><img class="dc-emoji" src="/emoji/1f319.svg" alt="🌙" draggable="false"> Evening athkar</div><div class="dc-title">End your day with the remembrance of Allah.</div><div class="dc-desc"><strong>Today&#39;s dhikr</strong><br>((اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ)). [وإذا أمسى قال: اللَّهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.]</div><div class="dc-fields"><div class="dc-field"><div class="dc-fname">Translation (English)</div><div class="dc-fvalue">(O Allah, by your leave we have reached the morning and by Your leave we have reached the evening, by Your leave we live and die and unto You is our resurrection.)[In the evening:](O Allah, by Your leave we have reached the evening and by Your leave we have reached the morning, by Your leave we live and die and unto You is our return.)</div></div></div><div class="dc-footer">Hisn al-Muslim · hisnmuslim.com</div></div><div class="dc-rows"><div class="dc-row"><span class="dc-btn dc-btn--success" data-id="ath:start:evening:0:0:0:en"><img class="dc-emoji" src="/emoji/1f4ff.svg" alt="📿" draggable="false"><span>Start reading</span></span><span class="dc-btn dc-btn--link"><img class="dc-emoji" src="/emoji/1f50a.svg" alt="🔊" draggable="false"><span>Listen</span><svg class="dc-ext" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2a1 1 0 1 0 0 2h3.6l-7.3 7.3a1 1 0 0 0 1.4 1.4L20 5.4V9a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1h-6Z"/><path fill="currentColor" d="M5 5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6a1 1 0 1 0-2 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6a1 1 0 1 0 0-2H5Z"/></svg></span></div></div></div></div><div class="dc-msg" data-msg="friday_asr"><img class="dc-avatar" src="/img/avatar.png" alt="" width="40" height="40"><div class="dc-body"><div class="dc-head"><span class="dc-name">Athkar Bot</span><span class="dc-app">App</span><span class="dc-time" data-at="1796401620">Today at 16:27</span></div><div class="dc-embed" style="--bar:#c9a227"><div class="dc-title"><img class="dc-emoji" src="/emoji/1f932.svg" alt="🤲" draggable="false"> The last hours of Friday</div><div class="dc-desc">Seek the hour of answered du&#39;a in the last hour of Friday, after Asr. Make du&#39;a for yourself, your family and the Ummah.</div></div></div></div><div class="dc-msg" data-msg="hadith"><img class="dc-avatar" src="/img/avatar.png" alt="" width="40" height="40"><div class="dc-body"><div class="dc-head"><span class="dc-name">Athkar Bot</span><span class="dc-app">App</span><span class="dc-time" data-at="1796418000">Today at 21:00</span></div><div class="dc-embed" style="--bar:#c9a227"><div class="dc-author"><img class="dc-emoji" src="/emoji/1f4dc.svg" alt="📜" draggable="false"> Hadith of the day</div><a class="dc-title" href="https://hadeethenc.com/en/browse/hadith/5507" rel="noopener" target="_blank">There are two words that are light on the tongue, heavy on the scale, and dear to the Most Merciful</a><div class="dc-desc">Abu Hurayrah (may Allah be pleased with him) reported: The Prophet (may Allah&#39;s peace and blessings be upon him) said: &quot;There are two words that are light on the tongue, heavy on the scale, and dear to the Most Merciful: subhān Allah al-‘azhīm (glory be to Allah, the Majestic), subhān Allah wa bihamdih (glory and praise be to Allah).&quot;</div><div class="dc-fields"><div class="dc-field"><div class="dc-fname">Arabic</div><div class="dc-fvalue" dir="rtl">عن أبي هريرة رضي الله عنه عن النبي صلى الله عليه وسلم قال: «كَلِمَتَانِ خَفِيفَتَانِ عَلَى اللِّسَانِ، ثَقِيلَتَانِ فِي الْمِيزَانِ، حَبِيبَتَانِ إِلَى الرَّحْمَنِ: سُبْحَانَ اللهِ الْعَظِيمِ، سُبْحَانَ اللهِ وَبِحَمْدِهِ».</div></div><div class="dc-field is-inline"><div class="dc-fname">Grade</div><div class="dc-fvalue">Authentic</div></div><div class="dc-field is-inline"><div class="dc-fname">Reported by</div><div class="dc-fvalue">Agreed upon</div></div></div><div class="dc-footer">HadeethEnc.com — Encyclopedia of Translated Prophetic Hadiths</div></div><div class="dc-rows"><div class="dc-row"><span class="dc-btn dc-btn--primary" data-id="hd:exp:5507:en"><img class="dc-emoji" src="/emoji/1f4a1.svg" alt="💡" draggable="false"><span>Explanation</span></span><span class="dc-btn dc-btn--secondary" data-id="hd:ben:5507:en"><img class="dc-emoji" src="/emoji/1f33f.svg" alt="🌿" draggable="false"><span>Benefits</span></span><span class="dc-btn dc-btn--secondary" data-id="hd:rnd:0:en"><img class="dc-emoji" src="/emoji/1f3b2.svg" alt="🎲" draggable="false"><span>Another</span></span><span class="dc-btn dc-btn--link"><img class="dc-emoji" src="/emoji/1f517.svg" alt="🔗" draggable="false"><span>HadeethEnc</span><svg class="dc-ext" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2a1 1 0 1 0 0 2h3.6l-7.3 7.3a1 1 0 0 0 1.4 1.4L20 5.4V9a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1h-6Z"/><path fill="currentColor" d="M5 5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6a1 1 0 1 0-2 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6a1 1 0 1 0 0-2H5Z"/></svg></span></div></div></div></div><!--/frag--></div>
+          </div>
+          <div class="ch-compose">Message #athkar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="showcase" id="reader" aria-labelledby="reader-title">
+    <div class="plate">
+      <div class="discord" data-ui id="reader-view" aria-label="The Athkar Bot reader in Discord"><!--frag:reader--><div class="dc-msg has-reply"><div class="dc-reply"><span class="dc-reply-user">Maryam</span> used <span class="dc-reply-cmd">/athkar</span></div><img class="dc-avatar" src="/img/avatar.png" alt="" width="40" height="40"><div class="dc-body"><div class="dc-head"><span class="dc-name">Athkar Bot</span><span class="dc-app">App</span></div><div class="dc-embed" style="--bar:#f2a65a"><div class="dc-author"><img class="dc-emoji" src="/emoji/2600.svg" alt="☀️" draggable="false"> Morning athkar</div><div class="dc-desc" dir="rtl">((بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ)) (ثلاثَ مرَّاتٍ).</div><div class="dc-fields"><div class="dc-field"><div class="dc-fname">Translation (English)</div><div class="dc-fvalue">(In the name of Allah with whose name nothing is harmed on earth nor in the heavens and He is The All-Seeing, The All-Knowing.’(three times))</div></div><div class="dc-field"><div class="dc-fname">Dhikr 12 of 24</div><div class="dc-fvalue">▰▰▰▰▰▰▱▱▱▱▱▱<br><img class="dc-emoji" src="/emoji/1f501.svg" alt="🔁" draggable="false"> Say it 3×</div></div></div><div class="dc-footer">Hisn al-Muslim · hisnmuslim.com</div></div><div class="dc-rows"><div class="dc-row"><span class="dc-btn dc-btn--success" data-id="ath:tap:morning:11:1:1:en"><img class="dc-emoji" src="/emoji/1f4ff.svg" alt="📿" draggable="false"><span>1/3</span></span><span class="dc-btn dc-btn--secondary" data-id="ath:prev:morning:11:1:1:en"><img class="dc-emoji" src="/emoji/25c0.svg" alt="◀️" draggable="false"><span>Previous</span></span><span class="dc-btn dc-btn--secondary" data-id="ath:next:morning:11:1:1:en"><img class="dc-emoji" src="/emoji/25b6.svg" alt="▶️" draggable="false"><span>Next</span></span></div><div class="dc-row"><span class="dc-btn dc-btn--primary" data-id="ath:m0:morning:11:1:1:en"><img class="dc-emoji" src="/emoji/1f310.svg" alt="🌐" draggable="false"><span>Arabic only</span></span><span class="dc-btn dc-btn--secondary" data-id="ath:m2:morning:11:1:1:en"><img class="dc-emoji" src="/emoji/1f524.svg" alt="🔤" draggable="false"><span>Transliteration</span></span><span class="dc-btn dc-btn--link"><img class="dc-emoji" src="/emoji/1f50a.svg" alt="🔊" draggable="false"><span>Listen</span><svg class="dc-ext" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2a1 1 0 1 0 0 2h3.6l-7.3 7.3a1 1 0 0 0 1.4 1.4L20 5.4V9a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1h-6Z"/><path fill="currentColor" d="M5 5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6a1 1 0 1 0-2 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6a1 1 0 1 0 0-2H5Z"/></svg></span></div></div><div class="dc-eph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C5.6 5 2.2 10.6 2 11.5c.2.9 3.6 6.5 10 6.5s9.8-5.6 10-6.5C21.8 10.6 18.4 5 12 5Zm0 10.5a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>Only you can see this · <span class="dc-link">Dismiss message</span></div></div></div><!--/frag--></div>
+    </div>
+    <div class="show-text">
+      <div class="tabs rise" role="tablist" aria-label="Which athkar">
+        <button type="button" role="tab" aria-selected="true" aria-controls="reader-view" data-wird="morning">Morning</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="reader-view" data-wird="evening">Evening</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="reader-view" data-wird="sleep">Before sleep</button>
+      </div>
+      <div>
+        <h2 id="reader-title" class="rise" style="--i:1">One dhikr at a time</h2>
+        <p class="rise" style="--i:2"><strong>/athkar</strong> opens a reader only you can see. Each dhikr shows its Arabic text, a translation or transliteration, and how many times to say it. The green button counts for you and moves on by itself; finish the set and your streak grows by a day.</p>
+      </div>
+      <div class="cells rise" style="--i:3">
+        <a class="btn" href="/invite">Add to your server</a>
+        <a class="btn btn--quiet" href="/install">Add to my account</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="quran" aria-labelledby="quran-title">
+    <div class="feat-head">
+      <h2 id="quran-title" class="rise">Quran and hadith</h2>
+      <p class="lead-in rise" style="--i:1">In your language, and exactly as each source publishes them, with the source named under every message.</p>
+    </div>
+    <div class="output">
+      <div class="discord" data-ui id="output" aria-label="A verse or hadith as Athkar Bot posts it" aria-live="polite"><!--frag:output--><div class="dc-msg has-reply"><div class="dc-reply"><span class="dc-reply-user">Maryam</span> used <span class="dc-reply-cmd">/verse</span></div><img class="dc-avatar" src="/img/avatar.png" alt="" width="40" height="40"><div class="dc-body"><div class="dc-head"><span class="dc-name">Athkar Bot</span><span class="dc-app">App</span></div><div class="dc-embed" style="--bar:#1f8a70"><a class="dc-title" href="https://quranenc.com/en/browse/english_rwwad/2#152" rel="noopener" target="_blank">Al-Baqara (البَقَرَةِ) · 2:152</a><div class="dc-desc" dir="rtl">فَٱذۡكُرُونِيٓ أَذۡكُرۡكُمۡ وَٱشۡكُرُواْ لِي وَلَا تَكۡفُرُونِ ﴿١٥٢﴾</div><div class="dc-fields"><div class="dc-field"><div class="dc-fname">English Translation - Rowwad Translation Center</div><div class="dc-fvalue">Therefore remember Me; I will remember you[66]. Be grateful to Me, and do not be ungrateful.</div></div><div class="dc-field"><div class="dc-fname">Footnotes</div><div class="dc-fvalue">[66] Remember Me (by praying, glorifying, etc), and I will remember you (by remembering you and bestowing countless favors on you). Allah says in a Qudsi Hadith: &quot;...If he remembers Me in himself, I remember him in Myself; and if he remembers Me in a group, I remember him in a group better than them...&quot; [Al-Bukhāri and Muslim]</div></div></div><div class="dc-footer">QuranEnc.com — English Translation - Rowwad Translation Center · v1.0.21</div></div><div class="dc-rows"><div class="dc-row"><span class="dc-btn dc-btn--primary" data-id="qv:taf:2:152:en"><img class="dc-emoji" src="/emoji/1f4d6.svg" alt="📖" draggable="false"><span>Tafsir</span></span><span class="dc-btn dc-btn--secondary" data-id="qv:prev:2:152:en"><img class="dc-emoji" src="/emoji/25c0.svg" alt="◀️" draggable="false"><span>Previous</span></span><span class="dc-btn dc-btn--secondary" data-id="qv:next:2:152:en"><img class="dc-emoji" src="/emoji/25b6.svg" alt="▶️" draggable="false"><span>Next</span></span><span class="dc-btn dc-btn--link"><img class="dc-emoji" src="/emoji/1f50a.svg" alt="🔊" draggable="false"><span>Listen</span><svg class="dc-ext" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2a1 1 0 1 0 0 2h3.6l-7.3 7.3a1 1 0 0 0 1.4 1.4L20 5.4V9a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1h-6Z"/><path fill="currentColor" d="M5 5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6a1 1 0 1 0-2 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6a1 1 0 1 0 0-2H5Z"/></svg></span><span class="dc-btn dc-btn--link"><img class="dc-emoji" src="/emoji/1f517.svg" alt="🔗" draggable="false"><span>QuranEnc</span><svg class="dc-ext" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2a1 1 0 1 0 0 2h3.6l-7.3 7.3a1 1 0 0 0 1.4 1.4L20 5.4V9a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1h-6Z"/><path fill="currentColor" d="M5 5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6a1 1 0 1 0-2 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6a1 1 0 1 0 0-2H5Z"/></svg></span></div></div></div></div><!--/frag--></div>
+    </div>
+    <div class="feat-col">
+
+      <div class="block">
+        <h3 class="rise">Seventy-eight translations</h3>
+        <p class="rise" style="--i:1">Verses come from QuranEnc.com in 77 languages, each with the name and version of its translation, and footnotes where the translator wrote them.</p>
+        <fieldset class="seg control rise" style="--i:2" id="lang">
+          <legend class="sr-only">Language of the verse and hadith</legend>
+          <label><input type="radio" name="lang" value="en" checked><span>English</span></label>
+          <label><input type="radio" name="lang" value="fr"><span>Français</span></label>
+          <label><input type="radio" name="lang" value="id"><span>Indonesia</span></label>
+          <label><input type="radio" name="lang" value="tr"><span>Türkçe</span></label>
+          <label><input type="radio" name="lang" value="es"><span>Español</span></label>
+          <label><input type="radio" name="lang" value="ur"><span lang="ur">اردو</span></label>
+          <label><input type="radio" name="lang" value="bn"><span lang="bn">বাংলা</span></label>
+          <label><input type="radio" name="lang" value="ar"><span lang="ar">العربية</span></label>
+        </fieldset>
+      </div>
+
+      <div class="block">
+        <h3 class="rise">The tafsir, one tap away</h3>
+        <p class="rise" style="--i:1">The Tafsir button opens Al-Mukhtasar, the concise commentary, in 28 languages, and in Arabic where it has not been translated yet.</p>
+        <label class="switch control rise" style="--i:2"><input type="checkbox" id="explain" role="switch"><span id="explain-label">Show the tafsir</span></label>
+      </div>
+
+      <div class="block">
+        <h3 class="rise">Recited by Mishary Alafasy</h3>
+        <p class="rise" style="--i:1">Every verse links to its recitation, so you can listen while you read.</p>
+        <div class="control rise" style="--i:2">
+          <button type="button" class="play" id="play" aria-pressed="false">
+            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+            <span id="play-label">Play Al-Baqarah 2:152</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="block">
+        <h3 class="rise">Hadith, with the lessons drawn</h3>
+        <p class="rise" style="--i:1">From HadeethEnc.com: the hadith, its Arabic text, its grade and who reported it, then on request its explanation and benefits.</p>
+        <fieldset class="seg control rise" style="--i:2" id="kind">
+          <legend class="sr-only">Show a verse or a hadith</legend>
+          <label><input type="radio" name="kind" value="verse" checked><span>A verse</span></label>
+          <label><input type="radio" name="kind" value="hadith"><span>A hadith</span></label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="cmds" id="commands" aria-labelledby="commands-title">
+    <h2 id="commands-title" class="cmd-title rise">The commands</h2>
+    <div class="cmd-stage" aria-hidden="true">
+      <div class="discord" data-ui id="cmd-view"><!--frag:cmd--><div class="dc-msg has-reply"><div class="dc-reply"><span class="dc-reply-user">Maryam</span> used <span class="dc-reply-cmd">/athkar</span></div><img class="dc-avatar" src="/img/avatar.png" alt="" width="40" height="40"><div class="dc-body"><div class="dc-head"><span class="dc-name">Athkar Bot</span><span class="dc-app">App</span></div><div class="dc-embed" style="--bar:#3b4a8c"><div class="dc-author"><img class="dc-emoji" src="/emoji/1f319.svg" alt="🌙" draggable="false"> Evening athkar</div><div class="dc-desc" dir="rtl">((سُبْحَانَ اللَّهِ وَبِحَمْدِهِ)) (مائة مرَّةٍ).</div><div class="dc-fields"><div class="dc-field"><div class="dc-fname">Translation (English)</div><div class="dc-fvalue">(How perfect Allah is and I praise Him.)(one hundred times)</div></div><div class="dc-field"><div class="dc-fname">Dhikr 17 of 24</div><div class="dc-fvalue">▰▰▰▰▰▰▰▰▱▱▱▱<br><img class="dc-emoji" src="/emoji/1f501.svg" alt="🔁" draggable="false"> Say it 100×</div></div></div><div class="dc-footer">In the evening, say «أمسينا» instead of «أصبحنا», as noted in brackets.<br>Hisn al-Muslim · hisnmuslim.com</div></div><div class="dc-rows"><div class="dc-row"><span class="dc-btn dc-btn--success" data-id="ath:tap:evening:16:33:1:en"><img class="dc-emoji" src="/emoji/1f4ff.svg" alt="📿" draggable="false"><span>33/100</span></span><span class="dc-btn dc-btn--secondary" data-id="ath:prev:evening:16:33:1:en"><img class="dc-emoji" src="/emoji/25c0.svg" alt="◀️" draggable="false"><span>Previous</span></span><span class="dc-btn dc-btn--secondary" data-id="ath:next:evening:16:33:1:en"><img class="dc-emoji" src="/emoji/25b6.svg" alt="▶️" draggable="false"><span>Next</span></span></div><div class="dc-row"><span class="dc-btn dc-btn--primary" data-id="ath:m0:evening:16:33:1:en"><img class="dc-emoji" src="/emoji/1f310.svg" alt="🌐" draggable="false"><span>Arabic only</span></span><span class="dc-btn dc-btn--secondary" data-id="ath:m2:evening:16:33:1:en"><img class="dc-emoji" src="/emoji/1f524.svg" alt="🔤" draggable="false"><span>Transliteration</span></span><span class="dc-btn dc-btn--link"><img class="dc-emoji" src="/emoji/1f50a.svg" alt="🔊" draggable="false"><span>Listen</span><svg class="dc-ext" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 2a1 1 0 1 0 0 2h3.6l-7.3 7.3a1 1 0 0 0 1.4 1.4L20 5.4V9a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1h-6Z"/><path fill="currentColor" d="M5 5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6a1 1 0 1 0-2 0v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h6a1 1 0 1 0 0-2H5Z"/></svg></span></div></div><div class="dc-eph"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5C5.6 5 2.2 10.6 2 11.5c.2.9 3.6 6.5 10 6.5s9.8-5.6 10-6.5C21.8 10.6 18.4 5 12 5Zm0 10.5a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>Only you can see this · <span class="dc-link">Dismiss message</span></div></div></div><!--/frag--></div>
+    </div>
+    <div class="cmd-list">
+      <ul>
+        <li class="cmd-row is-active" data-cmd="athkar"><button type="button" aria-expanded="true" aria-controls="d-athkar">/athkar <small>anywhere</small></button><div class="cmd-desc" id="d-athkar"><p>Morning, evening, sleep, waking and after-prayer athkar in a private reader that counts with you. Add <code>share</code> to post a card to the channel.</p></div></li>
+        <li class="cmd-row" data-cmd="dua"><button type="button" aria-expanded="false" aria-controls="d-dua">/dua <small>anywhere</small></button><div class="cmd-desc" id="d-dua"><p>Search the 132 chapters of Hisn al-Muslim by topic: travel, rain, illness, worry, entering the home, and the rest.</p></div></li>
+        <li class="cmd-row" data-cmd="verse"><button type="button" aria-expanded="false" aria-controls="d-verse">/verse <small>anywhere</small></button><div class="cmd-desc" id="d-verse"><p>A random verse or the one you name, with its translation, tafsir and recitation, and buttons to read on.</p></div></li>
+        <li class="cmd-row" data-cmd="hadith"><button type="button" aria-expanded="false" aria-controls="d-hadith">/hadith <small>anywhere</small></button><div class="cmd-desc" id="d-hadith"><p>A hadith on the topic you choose, with its grade and source, its explanation and its benefits.</p></div></li>
+        <li class="cmd-row" data-cmd="prayer"><button type="button" aria-expanded="false" aria-controls="d-prayer">/prayer <small>anywhere</small></button><div class="cmd-desc" id="d-prayer"><p>Today’s prayer times for any city, the Hijri date, the time left to the next prayer and the Qibla direction.</p></div></li>
+        <li class="cmd-row" data-cmd="tasbih"><button type="button" aria-expanded="false" aria-controls="d-tasbih">/tasbih <small>in servers</small></button><div class="cmd-desc" id="d-tasbih"><p>One counter for the whole channel. Everyone taps toward the same goal, and the bot says who took part.</p></div></li>
+        <li class="cmd-row" data-cmd="khatma"><button type="button" aria-expanded="false" aria-controls="d-khatma">/khatma <small>in servers</small></button><div class="cmd-desc" id="d-khatma"><p>Share the Quran’s 30 juz across the server: members claim a juz, mark it read, and the grid fills until the khatma is complete.</p></div></li>
+        <li class="cmd-row" data-cmd="setup"><button type="button" aria-expanded="false" aria-controls="d-setup">/setup <small>server managers</small></button><div class="cmd-desc" id="d-setup"><p>Choose the channel, the city, the language, a role to mention, and which reminders the server receives.</p></div></li>
+        <li class="cmd-row" data-cmd="remind"><button type="button" aria-expanded="false" aria-controls="d-remind">/remind <small>anywhere</small></button><div class="cmd-desc" id="d-remind"><p>The same reminders in your DMs, for you alone, timed to your own city.</p></div></li>
+      </ul>
+      <p class="cmd-more rise">Also <code>/me</code> for your streaks and counts, <code>/settings</code> for your language, city, Asr method and Hijri offset, <code>/help</code> and <code>/about</code>.</p>
+    </div>
+  </section>
+
+  <section class="letter" id="letter" aria-labelledby="letter-title">
+    <img class="rise" src="/img/abdelhakim.jpg" width="160" height="160" alt="Abdelhakim Baalla">
+    <h2 id="letter-title" class="rise" style="--i:1">Why I rebuilt it</h2>
+    <p class="rise" style="--i:2">Assalamu alaykum. The first Athkar Bot was a small Python script on a free host. When the host slept, the bot slept, and one day it stopped for good.</p>
+    <p class="rise" style="--i:3">This version runs on Cloudflare’s network, so it is awake at Fajr in every city, and it costs nothing to keep running. That is why it can stay free, with no ads and no premium tier.</p>
+    <p class="rise" style="--i:4">I made one rule for it: <mark>it never changes a text</mark>. Every dhikr comes from Hisn al-Muslim, every verse and hadith from QuranEnc and HadeethEnc, and each message says where it came from.</p>
+    <p class="rise" style="--i:5">The code is open on GitHub. If a time is wrong, a translation is missing or your city cannot be found, open an issue and I will look at it.</p>
+    <p class="sign rise" style="--i:6"><em>Abdelhakim Baalla</em><span>Developer of Athkar Bot</span></p>
+  </section>
+
+  <section class="sources" id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title" class="rise">Where the texts come from</h2>
+    <p class="rise" style="--i:1">Texts are shown as their publishers wrote them. Each message names its source, and each verse names its translation and version.</p>
+    <table>
+      <caption class="sr-only">Sources of the texts and data used by Athkar Bot</caption>
+      <tbody>
+        <tr><th scope="row">Hisn al-Muslim</th><td>The supplications of Sa’id ibn Ali ibn Wahf al-Qahtani: 132 chapters in Arabic and English, with audio</td><td><a href="https://www.hisnmuslim.com" rel="noopener">hisnmuslim.com</a></td></tr>
+        <tr><th scope="row">QuranEnc</th><td>78 translations of the meanings of the Quran and Al-Mukhtasar tafsir, by the IslamHouse.com team</td><td><a href="https://quranenc.com" rel="noopener">quranenc.com</a></td></tr>
+        <tr><th scope="row">HadeethEnc</th><td>Translated hadith with grade, explanation and benefits, by the IslamHouse.com team</td><td><a href="https://hadeethenc.com" rel="noopener">hadeethenc.com</a></td></tr>
+        <tr><th scope="row">EveryAyah</th><td>Recitation by Mishary Rashid Alafasy</td><td><a href="https://everyayah.com" rel="noopener">everyayah.com</a></td></tr>
+        <tr><th scope="row">Al Quran Cloud</th><td>Surah names and juz boundaries</td><td><a href="https://alquran.cloud" rel="noopener">alquran.cloud</a></td></tr>
+        <tr><th scope="row">Adhan</th><td>Prayer time calculation, by Batoul Apps (MIT licence)</td><td><a href="https://github.com/batoulapps/adhan-js" rel="noopener">github.com</a></td></tr>
+        <tr><th scope="row">Open-Meteo</th><td>City search and time zones (CC BY 4.0)</td><td><a href="https://open-meteo.com" rel="noopener">open-meteo.com</a></td></tr>
+        <tr><th scope="row">Twemoji</th><td>The emoji drawn on this page (CC BY 4.0)</td><td><a href="https://github.com/jdecked/twemoji" rel="noopener">github.com</a></td></tr>
+        <tr><th scope="row">Pictures</th><td><a href="https://commons.wikimedia.org/w/index.php?curid=5587833" rel="noopener">Astrolabe, Toledo 1067</a> by Ibrahim ibn Said al-Sahli (photo CC BY-SA 3.0, cropped); <a href="https://commons.wikimedia.org/w/index.php?curid=177766499" rel="noopener">Tasbih or prayer beads</a> by Fauwaz Alhassan (CC0)</td><td><a href="https://commons.wikimedia.org" rel="noopener">wikimedia.org</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="faq-side">
+      <h2 id="faq-title" class="rise">Questions</h2>
+      <figure class="rise" style="--i:1">
+        <img src="/img/prayer-beads.jpg" width="720" height="1080" loading="lazy" alt="A string of wooden prayer beads hanging from a wire over a field">
+        <figcaption>Prayer beads, photographed by Fauwaz Alhassan.</figcaption>
+      </figure>
+    </div>
+    <div class="faq-text">
+      <p class="rise" style="--i:1"><strong>Is it really free?</strong> Yes. No ads, no premium tier, no tracking. It runs on Cloudflare’s free plan.</p>
+      <p class="rise" style="--i:2"><strong>Which languages does it speak?</strong> Its buttons and messages are in English, French and Arabic. Verses and hadith come in any of 77 languages: set yours with <strong>/settings</strong>, or the server’s with <strong>/setup</strong>.</p>
+      <p class="rise" style="--i:3"><strong>How are the times chosen?</strong> From the city you give. Prayer times are computed for its coordinates with the method used in its country. Morning athkar come 20 minutes after Fajr and evening athkar 20 minutes after Asr. Without a city, at 06:00 and 17:00 UTC.</p>
+      <p class="rise" style="--i:0"><strong>Can I use it without a server?</strong> Yes. Add it to your account to use every command in any server or DM, and turn on <strong>/remind</strong> to get the reminders by DM.</p>
+      <p class="rise" style="--i:1"><strong>Who can change a server’s reminders?</strong> Members with the Manage Server permission. Everyone else does not see <strong>/setup</strong> at all.</p>
+      <p class="rise" style="--i:2"><strong>Will it ping everyone?</strong> Never. If you choose a role in <strong>/setup</strong>, only that role is mentioned.</p>
+      <p class="rise" style="--i:3"><strong>The Hijri date is a day off here?</strong> Set <strong>hijri_offset</strong> between −2 and +2 to match your local moon sighting.</p>
+      <p class="rise" style="--i:0"><strong>My mosque prays Asr later?</strong> Choose the Hanafi Asr, or another calculation method, in <strong>/setup</strong> or <strong>/settings</strong>.</p>
+      <p class="rise" style="--i:1"><strong>What does it store?</strong> Discord IDs, your settings (language, city, its coordinates and time zone), the days you finished a set of athkar, and tasbih and khatma counts. <strong>/me</strong> has a button that deletes all of it, and the <a href="/privacy">privacy page</a> lists everything.</p>
+      <p class="rise" style="--i:2"><strong>Are the texts ever edited?</strong> No. They are shown exactly as the sources publish them, with the source under each message.</p>
+      <p class="rise" style="--i:3"><strong>Can I run my own copy?</strong> Yes. The code is on <a href="https://github.com/Abdelhakim-Baalla/Athkar-bot" rel="noopener">GitHub</a>, with the steps to deploy it on Cloudflare’s free plan.</p>
+    </div>
+  </section>
+
+  <section class="cta" id="add" aria-labelledby="add-title">
+    <div class="cta-words">
+      <h2 id="add-title" class="rise">Add it before Fajr</h2>
+      <p class="rise" style="--i:1">Discord asks which server to add it to. Then run <strong>/setup</strong> with your city, and the first reminder arrives after the next Fajr.</p>
+    </div>
+    <form class="add" data-ui id="add-form" action="/invite" method="get">
+      <div class="add-head">
+        <img src="/img/avatar.png" width="56" height="56" alt="">
+        <div><strong>Athkar Bot</strong><span>Add it to Discord</span></div>
+      </div>
+      <fieldset class="add-choice">
+        <legend class="sr-only">Where to add it</legend>
+        <label><input type="radio" name="to" value="server" checked><span>To a server</span></label>
+        <label><input type="radio" name="to" value="account"><span>To my account</span></label>
+      </fieldset>
+      <ul class="add-perms">
+        <li data-for="server"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.6 16.6 5 12l1.4-1.4 3.2 3.2 8-8L19 7.2z"/></svg>View the channels you choose</li>
+        <li data-for="server"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.6 16.6 5 12l1.4-1.4 3.2 3.2 8-8L19 7.2z"/></svg>Send messages and embed links, nothing more</li>
+        <li data-for="server"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.6 16.6 5 12l1.4-1.4 3.2 3.2 8-8L19 7.2z"/></svg>Slash commands for every member</li>
+        <li data-for="account" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.6 16.6 5 12l1.4-1.4 3.2 3.2 8-8L19 7.2z"/></svg>Use every command in any server or DM</li>
+        <li data-for="account" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.6 16.6 5 12l1.4-1.4 3.2 3.2 8-8L19 7.2z"/></svg>Reminders in your DMs with /remind</li>
+        <li data-for="account" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.6 16.6 5 12l1.4-1.4 3.2 3.2 8-8L19 7.2z"/></svg>No server permissions needed</li>
+      </ul>
+      <a class="add-go" id="add-go" href="/invite">Continue to Discord</a>
+    </form>
+  </section>
+</main>
+
+<div class="foot-space" aria-hidden="true"></div>
+<div class="stripe stripe--thin" aria-hidden="true"></div>
+<footer class="site-foot">
+  <span>Athkar Bot, free and open source</span>
+  <nav aria-label="Footer">
+    <a href="#commands">Commands</a>
+    <a href="#sources">Sources</a>
+    <a href="https://github.com/Abdelhakim-Baalla/Athkar-bot" rel="noopener">GitHub</a>
+    <a href="/terms">Terms</a>
+  </nav>
+  <span class="end">2026 · <a href="/privacy">Privacy</a></span>
+</footer>
+
+<script type="module" src="/js/site.js"></script>
+</body>
+</html>

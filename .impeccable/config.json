@@ -1,0 +1,18 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/css/site.css",
+          "public/index.html"
+        ],
+        "createdAt": "2026-12-04T10:59:28.599Z",
+        "reason": "Agent: the only matches are .dc-embed, the coloured left bar of Discord embeds in the data-ui replicas of real bot messages; it is Discord's own UI, reproduced faithfully"
+      }
+    ]
+  }
+}
