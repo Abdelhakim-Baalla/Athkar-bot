@@ -102,7 +102,8 @@ const en = {
   khatma_released: "Released juz' {list}.",
   khatma_exists: "A khatma is already running in this server:",
   khatma_none: "No khatma is running. Start one with `/khatma start`.",
-  khatma_complete: "🎉 Khatma complete! The whole Quran was read by {people} reader(s) in {days} day(s). Alhamdulillah!",
+  khatma_complete:
+    "🎉 Khatma complete! The whole Quran was read by {people} reader(s) in {days} day(s). Alhamdulillah!",
   khatma_ended: "This khatma was ended.",
   khatma_end_denied: "Only the person who started it or a server manager can end it.",
   khatma_closed: "This khatma is closed.",
@@ -120,7 +121,8 @@ const en = {
   setup_next: "⏰ Next reminder {when}",
   setup_hint: "Tap a button to turn a reminder on or off.",
   setup_here: "Reminders will be posted in this channel.",
-  setup_cant_post: "I can't post in that channel. If the app was added without its bot, add it again with the button below. Otherwise give me View Channel, Send Messages and Embed Links there. Then run `/setup` again.",
+  setup_cant_post:
+    "I can't post in that channel. If the app was added without its bot, add it again with the button below. Otherwise give me View Channel, Send Messages and Embed Links there. Then run `/setup` again.",
   setup_off: "Reminders are off.",
   feat_morning: "Morning",
   feat_evening: "Evening",
@@ -137,7 +139,8 @@ const en = {
   btn_turn_off: "Stop reminders",
   btn_turn_on_dm: "Send them to my DMs",
   remind_desc: "Get morning/evening athkar, a daily verse and more in your DMs.",
-  remind_dm_failed: "I couldn't open a DM with you. Allow direct messages from this app in your privacy settings, then try again.",
+  remind_dm_failed:
+    "I couldn't open a DM with you. Allow direct messages from this app in your privacy settings, then try again.",
   remind_need_city: "Tip: set your city with `/settings city:` so reminders follow your prayer times.",
 
   // settings
@@ -158,7 +161,8 @@ const en = {
   r_friday_title: "🕌 Jumu'ah Mubarak",
   r_friday_body: "Remember to read **Surah Al-Kahf** today and to send abundant salawat upon the Prophet ﷺ.",
   r_friday_asr_title: "🤲 The last hours of Friday",
-  r_friday_asr_body: "Seek the hour of answered du'a in the last hour of Friday, after Asr. Make du'a for yourself, your family and the Ummah.",
+  r_friday_asr_body:
+    "Seek the hour of answered du'a in the last hour of Friday, after Asr. Make du'a for yourself, your family and the Ummah.",
   r_fast_title: "🌙 Sunnah fasting",
   r_fast_monday: "Tomorrow is **Monday** — a Sunnah day of fasting.",
   r_fast_thursday: "Tomorrow is **Thursday** — a Sunnah day of fasting.",
@@ -179,7 +183,8 @@ const en = {
   btn_erase_yes: "Delete everything",
   btn_keep: "Keep it",
   erase_title: "Delete your data?",
-  erase_confirm: "This removes your streaks, tasbih total, juz' count, personal settings and DM reminders. Parts you finished in a server khatma stay counted, without your name. It cannot be undone.",
+  erase_confirm:
+    "This removes your streaks, tasbih total, juz' count, personal settings and DM reminders. Parts you finished in a server khatma stay counted, without your name. It cannot be undone.",
   erase_done: "Done. Everything Athkar Bot kept about you has been deleted.",
   erase_kept: "Nothing was deleted.",
 
@@ -286,7 +291,8 @@ const fr: Dict = {
   prayer_method: "Méthode : {method} · Asr : {asr}",
   asr_standard: "standard",
   asr_hanafi: "hanafite",
-  prayer_need_city: "Quelle ville ? Essayez `/prayer city:Casablanca` — ou enregistrez la vôtre avec `/settings city:`.",
+  prayer_need_city:
+    "Quelle ville ? Essayez `/prayer city:Casablanca` — ou enregistrez la vôtre avec `/settings city:`.",
   city_not_found: "Ville introuvable. Commencez à taper et choisissez une suggestion.",
   prayer_saved_city: "📍 **{city}** enregistrée comme votre ville.",
 
@@ -310,7 +316,8 @@ const fr: Dict = {
   khatma_released: "Juz' {list} libéré(s).",
   khatma_exists: "Une khatma est déjà en cours sur ce serveur :",
   khatma_none: "Aucune khatma en cours. Lancez-en une avec `/khatma start`.",
-  khatma_complete: "🎉 Khatma terminée ! Le Coran a été lu en entier par {people} lecteur(s) en {days} jour(s). Al-hamdulillah !",
+  khatma_complete:
+    "🎉 Khatma terminée ! Le Coran a été lu en entier par {people} lecteur(s) en {days} jour(s). Al-hamdulillah !",
   khatma_ended: "Cette khatma a été arrêtée.",
   khatma_end_denied: "Seule la personne qui l'a lancée ou un gestionnaire du serveur peut l'arrêter.",
   khatma_closed: "Cette khatma est close.",
@@ -327,7 +334,8 @@ const fr: Dict = {
   setup_next: "⏰ Prochain rappel {when}",
   setup_hint: "Touchez un bouton pour activer ou désactiver un rappel.",
   setup_here: "Les rappels seront publiés dans ce salon.",
-  setup_cant_post: "Je ne peux pas écrire dans ce salon. Si l'application a été ajoutée sans son bot, ajoutez-la de nouveau avec le bouton ci-dessous. Sinon, donnez-moi les permissions « Voir le salon », « Envoyer des messages » et « Intégrer des liens ». Puis relancez `/setup`.",
+  setup_cant_post:
+    "Je ne peux pas écrire dans ce salon. Si l'application a été ajoutée sans son bot, ajoutez-la de nouveau avec le bouton ci-dessous. Sinon, donnez-moi les permissions « Voir le salon », « Envoyer des messages » et « Intégrer des liens ». Puis relancez `/setup`.",
   setup_off: "Les rappels sont désactivés.",
   feat_morning: "Matin",
   feat_evening: "Soir",
@@ -344,7 +352,8 @@ const fr: Dict = {
   btn_turn_off: "Arrêter les rappels",
   btn_turn_on_dm: "Les recevoir en MP",
   remind_desc: "Recevez les adhkar du matin et du soir, un verset du jour et plus en message privé.",
-  remind_dm_failed: "Impossible d'ouvrir un message privé. Autorisez les messages privés de cette application, puis réessayez.",
+  remind_dm_failed:
+    "Impossible d'ouvrir un message privé. Autorisez les messages privés de cette application, puis réessayez.",
   remind_need_city: "Astuce : définissez votre ville avec `/settings city:` pour suivre vos heures de prière.",
 
   settings_title: "Vos réglages",
@@ -361,14 +370,17 @@ const fr: Dict = {
   r_verse_title: "📖 Verset du jour",
   r_hadith_title: "📜 Hadith du jour",
   r_friday_title: "🕌 Joumou'a Moubaraka",
-  r_friday_body: "N'oubliez pas de lire la **sourate Al-Kahf** aujourd'hui et de multiplier les prières sur le Prophète ﷺ.",
+  r_friday_body:
+    "N'oubliez pas de lire la **sourate Al-Kahf** aujourd'hui et de multiplier les prières sur le Prophète ﷺ.",
   r_friday_asr_title: "🤲 Les dernières heures du vendredi",
-  r_friday_asr_body: "Recherchez l'heure où l'invocation est exaucée dans la dernière heure du vendredi, après Asr. Invoquez pour vous, votre famille et la Oumma.",
+  r_friday_asr_body:
+    "Recherchez l'heure où l'invocation est exaucée dans la dernière heure du vendredi, après Asr. Invoquez pour vous, votre famille et la Oumma.",
   r_fast_title: "🌙 Jeûne sunna",
   r_fast_monday: "Demain c'est **lundi** — un jour de jeûne sunna.",
   r_fast_thursday: "Demain c'est **jeudi** — un jour de jeûne sunna.",
   r_fast_white: "Les **jours blancs** (13 au 15 {month}) commencent demain — une sunna de les jeûner.",
-  r_fast_arafah: "Demain c'est le **jour de Arafat** — son jeûne est vivement recommandé pour ceux qui ne font pas le Hajj.",
+  r_fast_arafah:
+    "Demain c'est le **jour de Arafat** — son jeûne est vivement recommandé pour ceux qui ne font pas le Hajj.",
   r_fast_tasua: "Demain c'est **Tassou'a** (9 Muharram), et le surlendemain **Achoura**.",
   r_fast_ashura: "Demain c'est **Achoura** (10 Muharram).",
   r_prayer: "🕌 C'est l'heure de **{prayer}** · {city}",
@@ -383,7 +395,8 @@ const fr: Dict = {
   btn_erase_yes: "Tout supprimer",
   btn_keep: "Garder",
   erase_title: "Supprimer vos données ?",
-  erase_confirm: "Cela efface vos séries, votre total de tasbih, vos juz' lus, vos réglages personnels et vos rappels en message privé. Les juz' terminés dans une khatma de serveur restent comptés, sans votre nom. C'est définitif.",
+  erase_confirm:
+    "Cela efface vos séries, votre total de tasbih, vos juz' lus, vos réglages personnels et vos rappels en message privé. Les juz' terminés dans une khatma de serveur restent comptés, sans votre nom. C'est définitif.",
   erase_done: "C'est fait. Tout ce qu'Athkar Bot gardait sur vous a été supprimé.",
   erase_kept: "Rien n'a été supprimé.",
 
@@ -527,7 +540,8 @@ const ar: Dict = {
   setup_next: "⏰ التذكير القادم {when}",
   setup_hint: "اضغط زرًا لتفعيل التذكير أو إيقافه.",
   setup_here: "ستُنشر التذكيرات في هذه القناة.",
-  setup_cant_post: "لا أستطيع الكتابة في هذه القناة. إذا أُضيف التطبيق دون البوت، فأضفه من جديد بالزر أدناه. وإلا فامنحني صلاحيات «عرض القناة» و«إرسال الرسائل» و«تضمين الروابط». ثم أعد تشغيل `/setup`.",
+  setup_cant_post:
+    "لا أستطيع الكتابة في هذه القناة. إذا أُضيف التطبيق دون البوت، فأضفه من جديد بالزر أدناه. وإلا فامنحني صلاحيات «عرض القناة» و«إرسال الرسائل» و«تضمين الروابط». ثم أعد تشغيل `/setup`.",
   setup_off: "التذكيرات متوقفة.",
   feat_morning: "الصباح",
   feat_evening: "المساء",
@@ -583,7 +597,8 @@ const ar: Dict = {
   btn_erase_yes: "احذف كل شيء",
   btn_keep: "أبقِها",
   erase_title: "حذف بياناتك؟",
-  erase_confirm: "سيحذف هذا سلاسل أذكارك ومجموع تسبيحك وعدد الأجزاء وإعداداتك الشخصية وتذكيرات الرسائل الخاصة. الأجزاء التي أتممتها في ختمة سيرفر تبقى محسوبة دون اسمك. لا يمكن التراجع عن ذلك.",
+  erase_confirm:
+    "سيحذف هذا سلاسل أذكارك ومجموع تسبيحك وعدد الأجزاء وإعداداتك الشخصية وتذكيرات الرسائل الخاصة. الأجزاء التي أتممتها في ختمة سيرفر تبقى محسوبة دون اسمك. لا يمكن التراجع عن ذلك.",
   erase_done: "تم. حُذف كل ما كان بوت الأذكار يحفظه عنك.",
   erase_kept: "لم يُحذف شيء.",
 

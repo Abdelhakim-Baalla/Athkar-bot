@@ -17,7 +17,8 @@ export async function verseCommand(ctx: Ctx): Promise<APIInteractionResponse> {
     const sur = surah(s);
     if (!sur) return ctx.whisper("surah_unknown");
     const a = Number(ctx.options.ayah ?? 1);
-    if (a < 1 || a > sur.ayahs) return respond.message({ content: t("ayah_out_of_range", { surah: sur.en, n: sur.ayahs }) }, true);
+    if (a < 1 || a > sur.ayahs)
+      return respond.message({ content: t("ayah_out_of_range", { surah: sur.en, n: sur.ayahs }) }, true);
     pos = { s, a };
   }
   return ctx.defer(respond.defer(), () => verseMessage(pos.s, pos.a, lang, t, ui));

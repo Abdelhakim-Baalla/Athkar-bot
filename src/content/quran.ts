@@ -50,7 +50,9 @@ export function searchSurahs(query: string, limit = 25): Surah[] {
   if (!q) return SURAHS.slice(0, limit);
   if (/^\d+$/.test(q)) {
     const n = Number(q);
-    return SURAHS.filter((s) => String(s.n).startsWith(q)).sort((a, b) => (a.n === n ? -1 : b.n === n ? 1 : a.n - b.n)).slice(0, limit);
+    return SURAHS.filter((s) => String(s.n).startsWith(q))
+      .sort((a, b) => (a.n === n ? -1 : b.n === n ? 1 : a.n - b.n))
+      .slice(0, limit);
   }
   const compact = q.replace(/\s+/g, "");
   const key = translitKey(query);
@@ -138,13 +140,16 @@ export async function translationInfo(key: string): Promise<TranslationInfo | un
     }>(`${QE}/translations/list`, 6 * 3600);
     translationsCache = {
       at: Date.now(),
-      map: new Map(translations.map((t) => [t.key, { key: t.key, title: t.title, version: t.version, lang: t.language_iso_code }])),
+      map: new Map(
+        translations.map((t) => [t.key, { key: t.key, title: t.title, version: t.version, lang: t.language_iso_code }]),
+      ),
     };
   }
   return translationsCache.map.get(key);
 }
 
 const pad3 = (n: number) => String(n).padStart(3, "0");
-export const recitationUrl = (s: number, a: number) => `https://everyayah.com/data/Alafasy_128kbps/${pad3(s)}${pad3(a)}.mp3`;
+export const recitationUrl = (s: number, a: number) =>
+  `https://everyayah.com/data/Alafasy_128kbps/${pad3(s)}${pad3(a)}.mp3`;
 export const quranEncUrl = (key: string, s: number, a: number, ui: string) =>
   `https://quranenc.com/${ui === "ar" ? "ar" : ui === "fr" ? "fr" : "en"}/browse/${key}/${s}#${a}`;

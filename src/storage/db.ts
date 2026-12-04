@@ -31,8 +31,20 @@ export const guildSubId = (guildId: string) => `g:${guildId}`;
 export const userSubId = (userId: string) => `u:${userId}`;
 
 const EDITABLE = new Set<string>([
-  "channel_id", "role_id", "lang", "city", "country", "lat", "lon", "tz", "method", "asr_hanafi", "hijri_offset",
-  ...FEATURES.map(featureColumn), "next_run", "fails",
+  "channel_id",
+  "role_id",
+  "lang",
+  "city",
+  "country",
+  "lat",
+  "lon",
+  "tz",
+  "method",
+  "asr_hanafi",
+  "hijri_offset",
+  ...FEATURES.map(featureColumn),
+  "next_run",
+  "fails",
 ]);
 
 export async function getSubs(db: D1Database, ids: string[]): Promise<Map<string, Sub>> {
@@ -57,13 +69,18 @@ export async function upsertSub(db: D1Database, id: string, patch: Partial<Sub>)
   const sql =
     `INSERT INTO subs (${insertCols.join(",")}) VALUES (${insertCols.map(() => "?").join(",")}) ` +
     `ON CONFLICT(id) DO UPDATE SET ${[...cols.map((c) => `${c}=excluded.${c}`), "updated_at=unixepoch()"].join(",")} RETURNING *`;
-  const row = await db.prepare(sql).bind(id, kind, ...values).first<Sub>();
+  const row = await db
+    .prepare(sql)
+    .bind(id, kind, ...values)
+    .first<Sub>();
   return row!;
 }
 
 export async function dueSubs(db: D1Database, nowSec: number, limit = 200): Promise<Sub[]> {
   const { results } = await db
-    .prepare("SELECT * FROM subs WHERE channel_id IS NOT NULL AND next_run IS NOT NULL AND next_run <= ? ORDER BY next_run LIMIT ?")
+    .prepare(
+      "SELECT * FROM subs WHERE channel_id IS NOT NULL AND next_run IS NOT NULL AND next_run <= ? ORDER BY next_run LIMIT ?",
+    )
     .bind(nowSec, limit)
     .all<Sub>();
   return results;
@@ -137,6 +154,9 @@ export async function eraseUser(db: D1Database, userId: string): Promise<void> {
 
 /** The delivery log only guards against double posts within a day; older rows are dropped. */
 export async function pruneSentLog(db: D1Database, nowSec: number, keepDays = 3): Promise<number> {
-  const res = await db.prepare("DELETE FROM sent_log WHERE sent_at < ?").bind(nowSec - keepDays * 86400).run();
+  const res = await db
+    .prepare("DELETE FROM sent_log WHERE sent_at < ?")
+    .bind(nowSec - keepDays * 86400)
+    .run();
   return res.meta.changes ?? 0;
 }

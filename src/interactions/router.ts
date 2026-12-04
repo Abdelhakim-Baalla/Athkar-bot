@@ -57,7 +57,11 @@ function autocomplete(ctx: Ctx, command: string): Promise<APIInteractionResponse
   }
 }
 
-export async function handleInteraction(i: APIInteraction, env: Env, exec: ExecutionContext): Promise<APIInteractionResponse> {
+export async function handleInteraction(
+  i: APIInteraction,
+  env: Env,
+  exec: ExecutionContext,
+): Promise<APIInteractionResponse> {
   if (i.type === InteractionType.Ping) return respond.pong();
   const ctx = new Ctx(i, env, exec);
   try {
@@ -78,6 +82,9 @@ export async function handleInteraction(i: APIInteraction, env: Env, exec: Execu
   } catch (err) {
     console.error("interaction failed", i.type, err);
     if (i.type === InteractionType.ApplicationCommandAutocomplete) return respond.choices([]);
-    return respond.message({ content: `⚠️ ${(await ctx.lang().catch(() => Ctx.langFrom(null, null, null))).t("error_generic")}` }, true);
+    return respond.message(
+      { content: `⚠️ ${(await ctx.lang().catch(() => Ctx.langFrom(null, null, null))).t("error_generic")}` },
+      true,
+    );
   }
 }

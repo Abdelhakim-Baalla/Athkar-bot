@@ -52,7 +52,8 @@ export function planDay(sub: Sub, date: { year: number; month: number; day: numb
   const at = (h: number, m = 0) => Math.floor(zonedTime(date.year, date.month, date.day, h, m, tz).getTime() / 1000);
   const hasCoords = sub.lat != null && sub.lon != null;
   const times = hasCoords
-    ? prayerTimes(sub.lat!, sub.lon!, date, { country: sub.country, method: sub.method, hanafi: !!sub.asr_hanafi }).times
+    ? prayerTimes(sub.lat!, sub.lon!, date, { country: sub.country, method: sub.method, hanafi: !!sub.asr_hanafi })
+        .times
     : null;
   const pt = (p: PrayerName, plusMin = 0) => Math.floor(times![p].getTime() / 1000) + plusMin * MIN;
 
@@ -72,7 +73,8 @@ export function planDay(sub: Sub, date: { year: number; month: number; day: numb
     const tomorrow = addDays(date.year, date.month, date.day, 1);
     const hijri = hijriDate(tomorrow.year, tomorrow.month, tomorrow.day, sub.hijri_offset ?? 0, "en");
     const fast = fastingReasons(tomorrow.weekday, hijri);
-    if (fast.length) add({ event: "fast", feature: "fasting", at: times ? pt("isha") : at(20), fast, hijriMonth: hijri.month });
+    if (fast.length)
+      add({ event: "fast", feature: "fasting", at: times ? pt("isha") : at(20), fast, hijriMonth: hijri.month });
   }
   if (sub.f_prayers && times) {
     for (const p of SALAH) add({ event: `prayer_${p}`, feature: "prayers", at: pt(p), prayer: p });

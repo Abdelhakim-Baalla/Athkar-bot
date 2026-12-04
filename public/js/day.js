@@ -40,8 +40,20 @@ export function makePlan(lib, city, now = new Date()) {
   const lp = lib.localParts(now, city.tz);
   const date = { year: lp.year, month: lp.month, day: lp.day, weekday: lp.weekday };
   const sub = {
-    tz: city.tz, lat: city.lat, lon: city.lon, country: city.cc, method: null, asr_hanafi: 0, hijri_offset: 0,
-    f_morning: 1, f_evening: 1, f_verse: 1, f_hadith: 1, f_friday: 1, f_fasting: 1, f_prayers: 0,
+    tz: city.tz,
+    lat: city.lat,
+    lon: city.lon,
+    country: city.cc,
+    method: null,
+    asr_hanafi: 0,
+    hijri_offset: 0,
+    f_morning: 1,
+    f_evening: 1,
+    f_verse: 1,
+    f_hadith: 1,
+    f_friday: 1,
+    f_fasting: 1,
+    f_prayers: 0,
   };
   const events = lib.planDay(sub, date);
   const { method, times } = lib.prayerTimes(city.lat, city.lon, date, { country: city.cc });
@@ -51,11 +63,15 @@ export function makePlan(lib, city, now = new Date()) {
 const at = (plan, name) => plan.events.find((e) => e.event === name)?.at;
 
 /** When the setup panel's "Next reminder" points: the next post today, else tomorrow's first. */
-export const nextReminder = (plan) => plan.events.find((e) => e.at > plan.nowSec)?.at ?? (plan.events[0]?.at ?? plan.nowSec) + 86400;
+export const nextReminder = (plan) =>
+  plan.events.find((e) => e.at > plan.nowSec)?.at ?? (plan.events[0]?.at ?? plan.nowSec) + 86400;
 
 export function fillTokens(msg, city, next) {
   return JSON.parse(
-    JSON.stringify(msg).replaceAll("{{city}}", city.name).replaceAll("{{tz}}", city.tz).replaceAll(TOKEN_TIME, String(next)),
+    JSON.stringify(msg)
+      .replaceAll("{{city}}", city.name)
+      .replaceAll("{{tz}}", city.tz)
+      .replaceAll(TOKEN_TIME, String(next)),
   );
 }
 
@@ -77,7 +93,14 @@ export function composeChannel(F, plan, lib, renderMessage) {
   const opts = { now: plan.nowSec, tz: city.tz, users: USERS };
   const setup = fillTokens(F.setup, city, nextReminder(plan));
   let html = '<div class="ch-day">Yesterday</div>';
-  html += renderMessage(setup, { ...opts, ephemeral: true, command: "setup", id: "setup", time: 0, timeLabel: "Yesterday at 21:40" });
+  html += renderMessage(setup, {
+    ...opts,
+    ephemeral: true,
+    command: "setup",
+    id: "setup",
+    time: 0,
+    timeLabel: "Yesterday at 21:40",
+  });
   html += '<div class="ch-day">Today</div>';
   for (const e of plan.events) {
     const msg = e.event === "fast" ? fastMessage(e, plan, F.strings, lib) : F.posts[e.event];

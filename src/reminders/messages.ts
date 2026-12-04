@@ -36,7 +36,8 @@ export class ContentMemo {
 const dayNumber = (day: string) => Math.floor(Date.parse(`${day}T00:00:00Z`) / 86_400_000);
 
 /** Same verse/hadith of the day for everyone (on a given local day), so results are shared and cached. */
-export const verseOfTheDay = (day: string) => ayahAt(Math.floor(seededRandom(hashString(`verse:${day}`))() * TOTAL_AYAHS));
+export const verseOfTheDay = (day: string) =>
+  ayahAt(Math.floor(seededRandom(hashString(`verse:${day}`))() * TOTAL_AYAHS));
 
 function withMention(sub: Sub, body: MessageData): MessageBody {
   const base = { ...body, allowed_mentions: NO_MENTIONS } as MessageBody;
@@ -122,12 +123,16 @@ export async function buildReminder(sub: Sub, ev: PlannedEvent, memo: ContentMem
       const tomorrow = addDays(y, m, d, 1);
       const month = hijriDate(tomorrow.year, tomorrow.month, tomorrow.day, sub.hijri_offset ?? 0, ui).monthName;
       const lines = (ev.fast ?? []).map((r) => t(FAST_KEYS[r], { month }));
-      return withMention(sub, { embeds: [{ color: COLORS.night, title: t("r_fast_title"), description: lines.join("\n") }] });
+      return withMention(sub, {
+        embeds: [{ color: COLORS.night, title: t("r_fast_title"), description: lines.join("\n") }],
+      });
     }
 
     default: {
       if (ev.prayer) {
-        return withMention(sub, { content: t("r_prayer", { prayer: t(prayerKey(ev.prayer)), city: sub.city ?? sub.tz }) });
+        return withMention(sub, {
+          content: t("r_prayer", { prayer: t(prayerKey(ev.prayer)), city: sub.city ?? sub.tz }),
+        });
       }
       throw new Error(`unknown event ${ev.event}`);
     }

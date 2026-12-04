@@ -2,21 +2,31 @@
   "name": "athkar-bot",
   "version": "2.0.0",
   "private": true,
-  "description": "Athkar Bot v2 — authentic athkar, Quran, hadith and prayer times for Discord, on Cloudflare Workers.",
-  "type": "module",
+  "description": "A free Discord bot for the morning and evening athkar, the Quran in 77 languages, authentic hadith and prayer times. Runs on Cloudflare Workers.",
+  "author": "Abdelhakim Baalla",
   "license": "MIT",
+  "homepage": "https://athkar-bot.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Abdelhakim-Baalla/Athkar-bot.git"
+  },
+  "bugs": "https://github.com/Abdelhakim-Baalla/Athkar-bot/issues",
+  "type": "module",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write src test scripts public .github \"*.{json,jsonc,ts}\"",
+    "format:check": "prettier --check src test scripts public .github \"*.{json,jsonc,ts}\"",
+    "check": "npm run typecheck && npm run format:check && npm test",
     "register": "node --env-file-if-exists=.dev.vars scripts/register-commands.ts",
-    "data": "node scripts/fetch-hisn.ts && node scripts/fetch-quran-meta.ts && node scripts/fetch-languages.ts",
     "db:init": "wrangler d1 migrations apply athkar-bot --remote",
     "db:init:local": "wrangler d1 migrations apply athkar-bot --local",
-    "smoke": "node scripts/smoke-live.ts",
-    "site": "node scripts/build-site.ts"
+    "data": "node scripts/fetch-hisn.ts && node scripts/fetch-quran-meta.ts && node scripts/fetch-languages.ts",
+    "site": "node scripts/build-site.ts",
+    "smoke": "node scripts/smoke-live.ts"
   },
   "engines": {
     "node": ">=22.18"
@@ -30,14 +40,13 @@
     "@cloudflare/workers-types": "^5.20261202.1",
     "@types/node": "^22.20.7",
     "esbuild": "^0.28.2",
+    "prettier": "3.10.1",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12",
     "wrangler": "^4.171.0"
   },
   "allowScripts": {
-    "workerd@1.20260815.1": true,
     "workerd@1.20261201.1": true,
-    "esbuild@0.28.1": true,
     "esbuild@0.28.2": true
   }
 }

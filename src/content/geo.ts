@@ -40,7 +40,8 @@ export async function searchPlaces(query: string, lang: string, count = 10): Pro
     }));
 }
 
-export const placeLabel = (p: Place) => [p.name, p.admin && p.admin !== p.name ? p.admin : null, p.country].filter(Boolean).join(", ");
+export const placeLabel = (p: Place) =>
+  [p.name, p.admin && p.admin !== p.name ? p.admin : null, p.country].filter(Boolean).join(", ");
 
 /**
  * Autocomplete values carry the resolved place so we don't geocode twice:

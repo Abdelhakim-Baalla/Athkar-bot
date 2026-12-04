@@ -18,7 +18,9 @@ const getJson = async <T>(url: string): Promise<T> => {
 };
 
 const hadith = await getJson<{ code: string; native: string }[]>("https://hadeethenc.com/api/v1/languages");
-const { translations } = await getJson<{ translations: QTranslation[] }>("https://quranenc.com/api/v1/translations/list");
+const { translations } = await getJson<{ translations: QTranslation[] }>(
+  "https://quranenc.com/api/v1/translations/list",
+);
 
 const quranByLang = new Map<string, string[]>();
 for (const t of translations) {
@@ -38,8 +40,17 @@ async function exists(key: string): Promise<boolean> {
 }
 
 // Native names for languages HadeethEnc does not list (from the IslamHouse language directory).
-const EXTRA_NAMES: Record<string, string> = { aa: "Qafar", ceb: "Bisaya", hr: "Hrvatski", mdh: "Magindanawn", nqo: "ߒߞߏ" };
-const native = new Map<string, string>([...Object.entries(EXTRA_NAMES), ...hadith.map((h) => [h.code, h.native] as [string, string])]);
+const EXTRA_NAMES: Record<string, string> = {
+  aa: "Qafar",
+  ceb: "Bisaya",
+  hr: "Hrvatski",
+  mdh: "Magindanawn",
+  nqo: "ߒߞߏ",
+};
+const native = new Map<string, string>([
+  ...Object.entries(EXTRA_NAMES),
+  ...hadith.map((h) => [h.code, h.native] as [string, string]),
+]);
 const codes = [...new Set(["ar", ...hadith.map((h) => h.code), ...quranByLang.keys()])];
 const out = [];
 for (const code of codes) {

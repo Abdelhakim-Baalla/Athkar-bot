@@ -114,7 +114,8 @@ export function renderDone(
 ): MessageData {
   const { title, emoji, color } = wirdTitle(s.wird, t, ui);
   const lines = [t("done_body", { wird: title })];
-  if (streak && streak.current > 0) lines.push("", t("streak_line", { n: streak.current }), t("best_line", { n: streak.best }));
+  if (streak && streak.current > 0)
+    lines.push("", t("streak_line", { n: streak.current }), t("best_line", { n: streak.best }));
   return {
     embeds: [{ color, author: { name: `${emoji} ${title}` }, title: t("done_title"), description: lines.join("\n") }],
     components: [row(button(readerId("restart", { ...s, i: 0, c: 0 }), t("btn_restart"), { emoji: "🔁" }))],
@@ -123,4 +124,7 @@ export function renderDone(
 
 /** The "Start reading" button placed on public reminder posts — opens a private reader for whoever taps it. */
 export const startButton = (wird: WirdKey, lang: string, t: Translator) =>
-  button(readerId("start", { wird, i: 0, c: 0, mode: 0, lang }), t("btn_start"), { style: ButtonStyle.Success, emoji: "📿" });
+  button(readerId("start", { wird, i: 0, c: 0, mode: 0, lang }), t("btn_start"), {
+    style: ButtonStyle.Success,
+    emoji: "📿",
+  });

@@ -24,7 +24,9 @@ export async function meCommand(ctx: Ctx): Promise<APIInteractionResponse> {
     const days = byWird.get(key);
     if (!days?.length || !isDailyWird(key)) continue;
     const s = streaks(days, today);
-    lines.push(t("me_streak_row", { emoji: w.emoji, wird: t(w.title), cur: s.current, best: s.best, total: days.length }));
+    lines.push(
+      t("me_streak_row", { emoji: w.emoji, wird: t(w.title), cur: s.current, best: s.best, total: days.length }),
+    );
   }
   const stats = await userStats(db, ctx.userId);
   if (!lines.length) lines.push(t("me_none"));
@@ -32,7 +34,14 @@ export async function meCommand(ctx: Ctx): Promise<APIInteractionResponse> {
 
   return respond.message(
     {
-      embeds: [{ color: COLORS.teal, title: `🌱 ${t("me_title")}`, description: lines.join("\n"), footer: { text: t("me_private") } }],
+      embeds: [
+        {
+          color: COLORS.teal,
+          title: `🌱 ${t("me_title")}`,
+          description: lines.join("\n"),
+          footer: { text: t("me_private") },
+        },
+      ],
       components: [row(button("me:erase", t("btn_erase"), { emoji: "🗑️" }))],
     },
     true,
@@ -47,10 +56,7 @@ export async function meComponent(ctx: Ctx): Promise<APIInteractionResponse> {
     return respond.update({
       embeds: [{ color: COLORS.rose, title: `🗑️ ${t("erase_title")}`, description: t("erase_confirm") }],
       components: [
-        row(
-          button("me:erase!", t("btn_erase_yes"), { style: ButtonStyle.Danger }),
-          button("me:keep", t("btn_keep")),
-        ),
+        row(button("me:erase!", t("btn_erase_yes"), { style: ButtonStyle.Danger }), button("me:keep", t("btn_keep"))),
       ],
     });
   }

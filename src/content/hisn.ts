@@ -71,7 +71,10 @@ export function searchChapters(query: string, limit = 25): HisnChapter[] {
     const score = (hay.startsWith(q) ? 0 : 1) + hay.length / 1000;
     scored.push({ c, score });
   }
-  return scored.sort((a, b) => a.score - b.score).slice(0, limit).map((s) => s.c);
+  return scored
+    .sort((a, b) => a.score - b.score)
+    .slice(0, limit)
+    .map((s) => s.c);
 }
 
 /** A short dhikr from a chapter to feature in a reminder, rotating by day. */

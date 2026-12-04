@@ -12,7 +12,10 @@ let keyPromise: Promise<CryptoKey> | undefined;
 const privateKey = () =>
   (keyPromise ??= crypto.subtle.importKey("pkcs8", b64(env.TEST_PRIVATE_KEY), { name: "Ed25519" }, false, ["sign"]));
 
-export async function signedRequest(body: string, opts: { timestamp?: number; tamper?: boolean } = {}): Promise<Request> {
+export async function signedRequest(
+  body: string,
+  opts: { timestamp?: number; tamper?: boolean } = {},
+): Promise<Request> {
   const timestamp = String(opts.timestamp ?? Math.floor(Date.now() / 1000));
   const sig = hex(await crypto.subtle.sign("Ed25519", await privateKey(), enc.encode(timestamp + body)));
   return new Request("https://athkar.test/interactions", {
@@ -24,7 +27,8 @@ export async function signedRequest(body: string, opts: { timestamp?: number; ta
 
 type WorkerRequest = Parameters<typeof worker.fetch>[0];
 /** Call the Worker's fetch handler directly (same isolate, so fetch mocks apply). */
-export const callWorker = (req: Request, ctx = createExecutionContext()) => worker.fetch(req as WorkerRequest, env, ctx);
+export const callWorker = (req: Request, ctx = createExecutionContext()) =>
+  worker.fetch(req as WorkerRequest, env, ctx);
 
 /** POST a signed interaction to the Worker and wait for any background (deferred) work. */
 export async function send(interaction: object): Promise<APIInteractionResponse & { data?: any }> {
@@ -68,7 +72,12 @@ const base = (who: Who = {}) => {
 
 type Opt = { name: string; type: number; value?: unknown; focused?: boolean; options?: Opt[] };
 
-export function command(name: string, options: Record<string, string | number | boolean> = {}, who?: Who, sub?: string) {
+export function command(
+  name: string,
+  options: Record<string, string | number | boolean> = {},
+  who?: Who,
+  sub?: string,
+) {
   let opts: Opt[] = Object.entries(options).map(([n, value]) => ({
     name: n,
     value,
@@ -87,7 +96,12 @@ export function autocomplete(name: string, focused: string, value: string, who?:
   return {
     ...base(who),
     type: InteractionType.ApplicationCommandAutocomplete,
-    data: { id: "cmd", name, type: 1, options: [{ name: focused, value, focused: true, type: ApplicationCommandOptionType.String }] },
+    data: {
+      id: "cmd",
+      name,
+      type: 1,
+      options: [{ name: focused, value, focused: true, type: ApplicationCommandOptionType.String }],
+    },
   };
 }
 
@@ -112,7 +126,8 @@ export function component(customId: string, who?: Who & { ephemeral?: boolean; o
 
 /** Find a component by custom_id prefix in a response. */
 export function findButton(data: any, prefix: string): any {
-  for (const r of data?.components ?? []) for (const c of r.components) if ((c.custom_id ?? "").startsWith(prefix)) return c;
+  for (const r of data?.components ?? [])
+    for (const c of r.components) if ((c.custom_id ?? "").startsWith(prefix)) return c;
   return undefined;
 }
 

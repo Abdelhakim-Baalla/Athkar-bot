@@ -32,6 +32,7 @@ export default {
       }),
     );
     // Once a day, drop delivery-log rows older than three days.
-    if (now.getUTCHours() === 3 && now.getUTCMinutes() === 30) ctx.waitUntil(pruneSentLog(env.DB, Math.floor(now.getTime() / 1000)));
+    if (now.getUTCHours() === 3 && now.getUTCMinutes() === 30)
+      ctx.waitUntil(pruneSentLog(env.DB, Math.floor(now.getTime() / 1000)));
   },
 } satisfies ExportedHandler<Env>;

@@ -1,5 +1,13 @@
 import type { APIInteractionResponse } from "discord-api-types/v10";
-import { chapterById, chapterTitle, isDailyWird, searchChapters, wirdChapter, type DailyWird, type WirdKey } from "../content/hisn.ts";
+import {
+  chapterById,
+  chapterTitle,
+  isDailyWird,
+  searchChapters,
+  wirdChapter,
+  type DailyWird,
+  type WirdKey,
+} from "../content/hisn.ts";
 import { localDay, localParts } from "../content/time.ts";
 import type { Ctx } from "../interactions/context.ts";
 import { completionDays, recordCompletion } from "../storage/db.ts";

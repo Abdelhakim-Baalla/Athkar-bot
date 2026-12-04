@@ -6,7 +6,10 @@
  */
 
 const esc = (s) =>
-  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  String(s ?? "").replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
 
 // Emoji are drawn as Twemoji images, the way Discord draws them.
 const EMOJI_RE = /\p{Extended_Pictographic}(?:️|⃣)?(?:‍\p{Extended_Pictographic}️?)*/gu;
@@ -22,7 +25,12 @@ const withEmoji = (html, base) => html.replace(EMOJI_RE, (e) => emojiImg(e, base
 const pad = (n) => String(n).padStart(2, "0");
 
 function clock(unix, tz) {
-  return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: tz }).format(unix * 1000);
+  return new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: tz,
+  }).format(unix * 1000);
 }
 
 function relative(unix, now) {
@@ -95,7 +103,11 @@ function renderEmbed(e, o) {
   if (e.author?.name) parts.push(`<div class="dc-author">${withEmoji(esc(e.author.name), o.emojiBase)}</div>`);
   if (e.title) {
     const t = markdown(e.title, o);
-    parts.push(e.url ? `<a class="dc-title" href="${esc(e.url)}" rel="noopener" target="_blank">${t}</a>` : `<div class="dc-title">${t}</div>`);
+    parts.push(
+      e.url
+        ? `<a class="dc-title" href="${esc(e.url)}" rel="noopener" target="_blank">${t}</a>`
+        : `<div class="dc-title">${t}</div>`,
+    );
   }
   if (e.description) parts.push(`<div class="dc-desc"${o.dir(e.description)}>${markdown(e.description, o)}</div>`);
   if (e.fields?.length) {
@@ -132,7 +144,9 @@ export function renderMessage(msg, opts = {}) {
   const head = [
     `<span class="dc-name">${esc(opts.bot ?? "Athkar Bot")}</span>`,
     '<span class="dc-app">App</span>',
-    opts.time != null ? `<span class="dc-time" data-at="${opts.time}">${esc(opts.timeLabel ?? `Today at ${clock(opts.time, o.tz)}`)}</span>` : "",
+    opts.time != null
+      ? `<span class="dc-time" data-at="${opts.time}">${esc(opts.timeLabel ?? `Today at ${clock(opts.time, o.tz)}`)}</span>`
+      : "",
   ].join("");
   const reply = opts.command
     ? `<div class="dc-reply"><span class="dc-reply-user">${esc(opts.user ?? "Maryam")}</span> used <span class="dc-reply-cmd">/${esc(opts.command)}</span></div>`

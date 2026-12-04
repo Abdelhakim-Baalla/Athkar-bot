@@ -19,31 +19,61 @@ let quranStatus = 200;
 beforeEach(() => {
   quranStatus = 200;
   fetchMock = mockFetch([
-    [/quranenc\.com\/api\/v1\/translation\/aya\/(\w+)\/(\d+)\/(\d+)/, (url) => {
-      if (quranStatus !== 200) return new Response("err", { status: quranStatus });
-      const [, key, s, a] = /aya\/(\w+)\/(\d+)\/(\d+)/.exec(url)!;
-      return { result: { sura: s, aya: a, arabic_text: `AR ${s}:${a}`, translation: `${key} ${s}:${a}`, footnotes: "" } };
-    }],
-    [/quranenc\.com\/api\/v1\/translations\/list/, () => ({
-      translations: [
-        { key: "english_rwwad", title: "English - Rowwad", version: "1.0.21", language_iso_code: "en" },
-        { key: "french_rashid", title: "French - Rachid Maach", version: "1.0.3", language_iso_code: "fr" },
+    [
+      /quranenc\.com\/api\/v1\/translation\/aya\/(\w+)\/(\d+)\/(\d+)/,
+      (url) => {
+        if (quranStatus !== 200) return new Response("err", { status: quranStatus });
+        const [, key, s, a] = /aya\/(\w+)\/(\d+)\/(\d+)/.exec(url)!;
+        return {
+          result: { sura: s, aya: a, arabic_text: `AR ${s}:${a}`, translation: `${key} ${s}:${a}`, footnotes: "" },
+        };
+      },
+    ],
+    [
+      /quranenc\.com\/api\/v1\/translations\/list/,
+      () => ({
+        translations: [
+          { key: "english_rwwad", title: "English - Rowwad", version: "1.0.21", language_iso_code: "en" },
+          { key: "french_rashid", title: "French - Rachid Maach", version: "1.0.3", language_iso_code: "fr" },
+        ],
+      }),
+    ],
+    [
+      /hadeethenc\.com\/api\/v1\/categories\/list/,
+      () => [
+        { id: "5", title: "Virtues", hadeeths_count: "10", parent_id: null },
+        { id: "301", title: "Morning and Evening Dhikr", hadeeths_count: "7", parent_id: "268" },
       ],
-    })],
-    [/hadeethenc\.com\/api\/v1\/categories\/list/, () => [
-      { id: "5", title: "Virtues", hadeeths_count: "10", parent_id: null },
-      { id: "301", title: "Morning and Evening Dhikr", hadeeths_count: "7", parent_id: "268" },
-    ]],
+    ],
     [/hadeethenc\.com\/api\/v1\/hadeeths\/list/, () => ({ data: [{ id: "6274" }], meta: { total_items: 7 } })],
     [/hadeethenc\.com\/api\/v1\/hadeeths\/one/, () => HADITH],
-    [/geocoding-api\.open-meteo\.com/, () => ({
-      results: [{ name: "Casablanca", latitude: 33.58831, longitude: -7.61138, timezone: "Africa/Casablanca", country: "Morocco", country_code: "MA", admin1: "Casablanca-Settat" }],
-    })],
+    [
+      /geocoding-api\.open-meteo\.com/,
+      () => ({
+        results: [
+          {
+            name: "Casablanca",
+            latitude: 33.58831,
+            longitude: -7.61138,
+            timezone: "Africa/Casablanca",
+            country: "Morocco",
+            country_code: "MA",
+            admin1: "Casablanca-Settat",
+          },
+        ],
+      }),
+    ],
     [/discord\.com\/api\/v10\/webhooks\//, () => ({ id: "m" })],
     [/discord\.com\/api\/v10\/users\/@me\/channels/, () => ({ id: "dm-1" })],
     // A server that added the app without its bot user: Discord answers "Missing Access".
-    [/discord\.com\/api\/v10\/channels\/c-noaccess\/messages/, () =>
-      new Response(JSON.stringify({ code: 50001, message: "Missing Access" }), { status: 403, headers: { "content-type": "application/json" } })],
+    [
+      /discord\.com\/api\/v10\/channels\/c-noaccess\/messages/,
+      () =>
+        new Response(JSON.stringify({ code: 50001, message: "Missing Access" }), {
+          status: 403,
+          headers: { "content-type": "application/json" },
+        }),
+    ],
     [/discord\.com\/api\/v10\/channels\/.+\/messages/, () => ({ id: "m" })],
   ]);
 });
@@ -115,7 +145,12 @@ describe("/prayer", () => {
     expect(first.type).toBe(4);
     expect(first.data.content).toContain("Saved **Casablanca**");
     expect(first.data.embeds[0].fields.map((f: any) => f.name.replace("▶ ", ""))).toEqual([
-      "Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha",
+      "Fajr",
+      "Sunrise",
+      "Dhuhr",
+      "Asr",
+      "Maghrib",
+      "Isha",
     ]);
     expect(first.data.embeds[0].footer.text).toContain("Morocco");
     const sub = await getSub(env.DB, "u:pray");
@@ -178,7 +213,9 @@ describe("/setup and reminders panel", () => {
   });
 
   it("/settings saves language and city", async () => {
-    const res = await send(command("settings", { language: "ar", city: "Casablanca", asr: "hanafi" }, { userId: "prefs" }));
+    const res = await send(
+      command("settings", { language: "ar", city: "Casablanca", asr: "hanafi" }, { userId: "prefs" }),
+    );
     expect(res.data.content).toBe("تم الحفظ ✅");
     expect(await getSub(env.DB, "u:prefs")).toMatchObject({ lang: "ar", asr_hanafi: 1, city: "Casablanca" });
   });
@@ -186,7 +223,9 @@ describe("/setup and reminders panel", () => {
 
 describe("/me, /help, /about", () => {
   it("/me shows private streaks", async () => {
-    await env.DB.prepare("INSERT INTO completions (user_id, wird, day) VALUES ('meuser', 'morning', date('now'))").run();
+    await env.DB.prepare(
+      "INSERT INTO completions (user_id, wird, day) VALUES ('meuser', 'morning', date('now'))",
+    ).run();
     const res = await send(command("me", {}, { userId: "meuser" }));
     expect(res.data.flags).toBe(64);
     expect(res.data.embeds[0].description).toContain("Morning athkar");

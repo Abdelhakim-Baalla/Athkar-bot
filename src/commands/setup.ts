@@ -34,7 +34,13 @@ export function panel(sub: Sub, t: Translator): MessageData {
   const embed: APIEmbed = {
     color: COLORS.green,
     title: `⚙️ ${t(isGuild ? "setup_title" : "remind_title")}`,
-    description: [...lines, "", `-# ${t(sub.lat != null ? "times_with_city" : "times_without_city")}`, "", t("setup_hint")].join("\n"),
+    description: [
+      ...lines,
+      "",
+      `-# ${t(sub.lat != null ? "times_with_city" : "times_without_city")}`,
+      "",
+      t("setup_hint"),
+    ].join("\n"),
   };
   const toggle = (f: Feature) => {
     const on = !!sub[featureColumn(f)];
@@ -99,7 +105,10 @@ export async function setupCommand(ctx: Ctx): Promise<APIInteractionResponse> {
       if (!hello.ok) {
         // Often the app was added from the App Directory without its bot user: offer the full invite.
         view.content = `⚠️ ${t("setup_cant_post")}`;
-        view.components = [...(view.components ?? []), row(linkButton(inviteUrl(ctx.env.DISCORD_APPLICATION_ID), t("btn_invite"), "➕"))];
+        view.components = [
+          ...(view.components ?? []),
+          row(linkButton(inviteUrl(ctx.env.DISCORD_APPLICATION_ID), t("btn_invite"), "➕")),
+        ];
       }
     }
     return view;
@@ -124,7 +133,11 @@ async function enableDm(ctx: Ctx, lang: string, t: Translator): Promise<MessageD
     : dm;
   if (!dm.ok || !hello.ok) return { content: `⚠️ ${t("remind_dm_failed")}` };
   const { user } = await ctx.settings();
-  const sub = await updateSub(ctx.env, userSubId(ctx.userId), { channel_id: dm.data.id, lang: user?.lang ?? lang, fails: 0 });
+  const sub = await updateSub(ctx.env, userSubId(ctx.userId), {
+    channel_id: dm.data.id,
+    lang: user?.lang ?? lang,
+    fails: 0,
+  });
   const view = panel(sub, t);
   if (sub.lat == null) view.content = `💡 ${t("remind_need_city")}`;
   return view;

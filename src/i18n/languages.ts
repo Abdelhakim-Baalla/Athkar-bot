@@ -17,8 +17,7 @@ export const languageInfo = (code: string): ContentLanguage | undefined => byCod
 export const nativeName = (code: string) => byCode.get(code)?.native ?? code;
 
 /** UI strings exist for ar/en/fr; every other content language uses English UI. */
-export const uiLang = (code: string | null | undefined): UiLang =>
-  code === "ar" || code === "fr" ? code : "en";
+export const uiLang = (code: string | null | undefined): UiLang => (code === "ar" || code === "fr" ? code : "en");
 
 /** Map a Discord locale (e.g. "fr", "es-ES", "pt-BR", "sv-SE") to a supported content language. */
 export function localeToLang(locale: string | null | undefined): string {
@@ -41,6 +40,13 @@ export function resolveLang(
 export function searchLanguages(query: string, limit = 25): ContentLanguage[] {
   const q = query.trim().toLowerCase();
   const popular = ["ar", "en", "fr", "es", "id", "tr", "ur", "bn", "ru", "de", "fa", "zh", "ms", "ha", "sw", "pt"];
-  if (!q) return popular.map((c) => byCode.get(c)).filter((l): l is ContentLanguage => !!l).slice(0, limit);
-  return LANGUAGES.filter((l) => l.code === q || l.code.startsWith(q) || l.native.toLowerCase().includes(q)).slice(0, limit);
+  if (!q)
+    return popular
+      .map((c) => byCode.get(c))
+      .filter((l): l is ContentLanguage => !!l)
+      .slice(0, limit);
+  return LANGUAGES.filter((l) => l.code === q || l.code.startsWith(q) || l.native.toLowerCase().includes(q)).slice(
+    0,
+    limit,
+  );
 }

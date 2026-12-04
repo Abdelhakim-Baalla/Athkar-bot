@@ -4,7 +4,9 @@ import { respond } from "../discord/ui.ts";
 import { isSupportedLang, searchLanguages } from "../i18n/languages.ts";
 
 export async function languageAutocomplete(ctx: Ctx): Promise<APIInteractionResponse> {
-  return respond.choices(searchLanguages(ctx.focused.value).map((l) => ({ name: `${l.native} (${l.code})`, value: l.code })));
+  return respond.choices(
+    searchLanguages(ctx.focused.value).map((l) => ({ name: `${l.native} (${l.code})`, value: l.code })),
+  );
 }
 
 /** A `language:` option value if it is a supported content language. */

@@ -4,7 +4,8 @@ import { hadeethEncUrl, type Hadith } from "../content/hadith.ts";
 import type { Translator } from "../i18n/strings.ts";
 import { button, COLORS, linkButton, row, textFields, truncate, type MessageData } from "../discord/ui.ts";
 
-export const hadithId = (action: "exp" | "ben" | "rnd", idOrCat: string, lang: string) => `hd:${action}:${idOrCat}:${lang}`;
+export const hadithId = (action: "exp" | "ben" | "rnd", idOrCat: string, lang: string) =>
+  `hd:${action}:${idOrCat}:${lang}`;
 
 export function hadithMessage(
   h: Hadith,
@@ -17,7 +18,8 @@ export function hadithMessage(
   if (!isAr && h.hadeeth_ar) fields.push(...textFields(t("label_arabic"), h.hadeeth_ar, 2));
   if (h.grade) fields.push({ name: t("label_grade"), value: truncate(h.grade, 1024), inline: true });
   if (h.attribution) fields.push({ name: t("label_attribution"), value: truncate(h.attribution, 1024), inline: true });
-  if (h.lang !== requestedLang && requestedLang !== "en") fields.push({ name: "​", value: `*${t("hadith_lang_fallback")}*` });
+  if (h.lang !== requestedLang && requestedLang !== "en")
+    fields.push({ name: "​", value: `*${t("hadith_lang_fallback")}*` });
 
   return {
     embeds: [
@@ -55,7 +57,9 @@ export function hadithDetailMessage(h: Hadith, kind: "exp" | "ben", t: Translato
     embeds: [
       {
         color: kind === "exp" ? COLORS.teal : COLORS.green,
-        author: { name: `${kind === "exp" ? "💡" : "🌿"} ${t(kind === "exp" ? "label_explanation" : "label_benefits")}` },
+        author: {
+          name: `${kind === "exp" ? "💡" : "🌿"} ${t(kind === "exp" ? "label_explanation" : "label_benefits")}`,
+        },
         title: truncate(h.title, 256),
         url: hadeethEncUrl(h.lang, h.id),
         description: truncate(body || "—", 4096),

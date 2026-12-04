@@ -74,7 +74,13 @@ export async function prayerCommand(ctx: Ctx): Promise<APIInteractionResponse> {
     place = { name: found.name, lat: found.lat, lon: found.lon, tz: found.tz, country: found.cc };
     // First city someone looks up becomes their saved city.
     if (user?.lat == null) {
-      await updateSub(ctx.env, userSubId(ctx.userId), { city: found.name, country: found.cc, lat: found.lat, lon: found.lon, tz: found.tz });
+      await updateSub(ctx.env, userSubId(ctx.userId), {
+        city: found.name,
+        country: found.cc,
+        lat: found.lat,
+        lon: found.lon,
+        tz: found.tz,
+      });
       savedNote = t("prayer_saved_city", { city: found.name });
     }
   } else {

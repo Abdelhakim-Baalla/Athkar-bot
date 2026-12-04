@@ -7,7 +7,12 @@ export const prayerKey = (p: PrayerName) => `prayer_${p}` as Key;
 export const SALAH: readonly Exclude<PrayerName, "sunrise">[] = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
 
 type MethodDef = { label: string; params: () => CalculationParameters };
-const custom = (fajr: number, isha: number, label: string, adjust?: Partial<Record<PrayerName, number>>): MethodDef => ({
+const custom = (
+  fajr: number,
+  isha: number,
+  label: string,
+  adjust?: Partial<Record<PrayerName, number>>,
+): MethodDef => ({
   label,
   params: () => {
     const p = new CalculationParameters("Other", fajr, isha);
@@ -38,11 +43,39 @@ export const METHODS: Record<string, MethodDef> = {
 };
 
 const BY_COUNTRY: Record<string, string> = {
-  MA: "morocco", DZ: "algeria", TN: "tunisia", LY: "egypt", EG: "egypt", SD: "egypt", SY: "egypt", LB: "egypt",
-  IQ: "egypt", JO: "egypt", PS: "egypt", SA: "umm_al_qura", YE: "umm_al_qura", BH: "umm_al_qura", OM: "umm_al_qura",
-  AE: "dubai", QA: "qatar", KW: "kuwait", PK: "karachi", IN: "karachi", BD: "karachi", AF: "karachi",
-  US: "isna", CA: "isna", TR: "turkey", AZ: "turkey", IR: "tehran", MY: "singapore", SG: "singapore",
-  ID: "singapore", BN: "singapore", FR: "france", GB: "moonsighting",
+  MA: "morocco",
+  DZ: "algeria",
+  TN: "tunisia",
+  LY: "egypt",
+  EG: "egypt",
+  SD: "egypt",
+  SY: "egypt",
+  LB: "egypt",
+  IQ: "egypt",
+  JO: "egypt",
+  PS: "egypt",
+  SA: "umm_al_qura",
+  YE: "umm_al_qura",
+  BH: "umm_al_qura",
+  OM: "umm_al_qura",
+  AE: "dubai",
+  QA: "qatar",
+  KW: "kuwait",
+  PK: "karachi",
+  IN: "karachi",
+  BD: "karachi",
+  AF: "karachi",
+  US: "isna",
+  CA: "isna",
+  TR: "turkey",
+  AZ: "turkey",
+  IR: "tehran",
+  MY: "singapore",
+  SG: "singapore",
+  ID: "singapore",
+  BN: "singapore",
+  FR: "france",
+  GB: "moonsighting",
 };
 
 export const methodFor = (country: string | null | undefined, override?: string | null): string =>
