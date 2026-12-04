@@ -1,0 +1,54 @@
+name: Something doesn't work
+description: A command fails, a button does nothing, or a reminder didn't arrive.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. A wrong text, translation or prayer time has [its own form](https://github.com/Abdelhakim-Baalla/Athkar-bot/issues/new?template=content.yml).
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      description: The command, button or reminder involved.
+      placeholder: /athkar, the Next button
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you saw, and any error message. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - In a server
+        - In direct messages with the bot
+        - Added to my account, used in another server or DM
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When
+      description: The date and time it happened, with your time zone or city. This lets the logs be found.
+      placeholder: 4 December, around 06:20, Casablanca
+  - type: dropdown
+    id: language
+    attributes:
+      label: Discord language
+      options:
+        - English
+        - Français
+        - العربية
+        - Another language

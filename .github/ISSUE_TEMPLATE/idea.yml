@@ -1,0 +1,23 @@
+name: An idea
+description: Suggest a feature or an improvement.
+labels: [idea]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would it help with
+      description: The situation, and what is hard or missing today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How you picture it working in Discord.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: If the idea adds religious content, where would the texts come from?

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Add Athkar Bot to a server
+    url: https://athkar-bot.netlify.app/invite
+    about: The invite link, with the permissions the bot needs.
+  - name: Your data
+    url: https://athkar-bot.netlify.app/privacy
+    about: What the bot keeps and how to delete it. Run /me and press "Delete my data" to remove it all.
+  - name: Report a security problem
+    url: https://github.com/Abdelhakim-Baalla/Athkar-bot/security/advisories/new
+    about: Please report vulnerabilities privately, not in an issue.
