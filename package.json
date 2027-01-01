@@ -38,10 +38,10 @@
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.10.3",
     "@cloudflare/workers-types": "^5.20261202.1",
-    "@types/node": "^22.20.7",
+    "@types/node": "^22.20.8",
     "esbuild": "^0.28.2",
-    "prettier": "3.10.1",
-    "typescript": "^7.0.2",
+    "prettier": "3.10.3",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.171.0"
   },
