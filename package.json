@@ -36,14 +36,14 @@
     "discord-api-types": "^0.38.62"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "^1.10.3",
+    "@cloudflare/vitest-plugin": "^1.13.2",
     "@cloudflare/workers-types": "^5.20261202.1",
     "@types/node": "^22.20.7",
     "esbuild": "^0.28.2",
     "prettier": "3.10.1",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.177.0"
   },
   "allowScripts": {
     "workerd@1.20261201.1": true,
