@@ -33,7 +33,7 @@
   },
   "dependencies": {
     "adhan": "^4.4.6",
-    "discord-api-types": "^0.38.62"
+    "discord-api-types": "^0.38.65"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.10.3",
